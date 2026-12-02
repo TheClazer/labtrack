@@ -476,7 +476,7 @@ BEGIN
 
     DROP TEMPORARY TABLE IF EXISTS tmp_lab_health;
     CREATE TEMPORARY TABLE tmp_lab_health (
-        lab_id INT UNSIGNED, lab_name VARCHAR(100),
+        lab_id INT UNSIGNED PRIMARY KEY, lab_name VARCHAR(100),
         in_service INT, working INT, health_pct DECIMAL(5,1),
         failures_12m INT, cost_12m DECIMAL(12,2));
 
