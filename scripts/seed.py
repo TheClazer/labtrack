@@ -24,7 +24,7 @@ from pymongo.errors import PyMongoError
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "backend"))
-load_dotenv(ROOT / ".env")
+load_dotenv(os.getenv("LABTRACK_ENV_FILE") or ROOT / ".env", override=True)   # LABTRACK_ENV_FILE=.env.deploy targets the cloud DBs
 
 from app import nlp  # noqa: E402
 from setup_db import app_url  # noqa: E402

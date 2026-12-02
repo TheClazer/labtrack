@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from sqlfile import load  # noqa: E402
 
-load_dotenv(ROOT / ".env")
+load_dotenv(os.getenv("LABTRACK_ENV_FILE") or ROOT / ".env", override=True)   # LABTRACK_ENV_FILE=.env.deploy targets the cloud DBs
 SQL_FILES = ["01_schema.sql", "02_routines.sql", "03_views.sql"]
 
 
