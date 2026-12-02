@@ -40,7 +40,7 @@ export default function Login() {
 
   return (
     <div className="min-h-screen grid lg:grid-cols-[1.15fr_1fr] bg-surface">
-      <div className="relative hidden lg:block bg-[#eaf2f2] overflow-hidden">
+      <div className="relative min-h-[46vh] lg:min-h-0 bg-[#eaf2f2] overflow-hidden">
         <GradientASCII
           colors={['#0b4f5c', '#eef4f3', '#9fd0d6', '#e8952a']}
           shape="horizon"

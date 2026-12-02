@@ -1,5 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom';
 import BenchStrip from '../components/BenchStrip';
+import GradientASCII from '../components/reactbits/GradientASCII';
 import { CostTrend, FailureTrend, HBars } from '../components/Charts';
 import { ErrorNote, Loading, ReportStatus, Section, Severity } from '../components/ui';
 import { useAuth } from '../lib/auth';
@@ -27,8 +28,22 @@ export default function Overview() {
 
   return (
     <div className="space-y-12">
-      <header className="relative overflow-hidden rounded-[14px] bg-petrol text-white px-7 pt-7 pb-6 -mt-2">
-        <div className="absolute inset-x-0 top-0 h-1.5 hazard" aria-hidden="true" />
+      <header className="relative overflow-hidden rounded-[14px] bg-petrol text-white px-7 pt-8 pb-6 -mt-2 min-h-[300px] flex flex-col justify-end">
+        <GradientASCII
+          className="!absolute inset-0"
+          style={{ maskImage: 'linear-gradient(to right, transparent 8%, black 62%)', WebkitMaskImage: 'linear-gradient(to right, transparent 8%, black 62%)' }}
+          colors={['#0b4f5c', '#1f7f8c', '#e8952a', '#ffe2b0']}
+          shape="horizon"
+          characters=" .:-=+*x#%@"
+          cellSize={15}
+          density={0.75}
+          glow={0.35}
+          flicker={0.18}
+          gradientOpacity={0.75}
+          fontFamily='"Geist Mono Variable", ui-monospace, monospace'
+        />
+        <div className="absolute inset-x-0 top-0 h-1.5 hazard z-10" aria-hidden="true" />
+        <div className="relative z-10 pointer-events-none [&_a]:pointer-events-auto">
         <p className="text-white/60 text-[14px]">{new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
         <h1 className="text-[30px] leading-tight font-semibold mt-1 max-w-[34ch]">
           {working} of {inService} instruments are working.{' '}
@@ -42,6 +57,7 @@ export default function Overview() {
           <Metric label="Repair spend, last 12 months" value={inr(h.repair_spend_12m)} />
           <Metric label="Failures, last 12 months" value={h.failures_12m} />
         </dl>
+        </div>
       </header>
 
       <Section title="Labs at a glance" aside="Each mark is one instrument. Select one to open it.">
