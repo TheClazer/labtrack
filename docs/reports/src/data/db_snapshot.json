@@ -1,0 +1,4849 @@
+{
+ "generated": "2026-12-03 01:55:06",
+ "version": "8.4.9",
+ "counts": {
+  "Users": 67,
+  "Laboratories": 8,
+  "Equipment": 150,
+  "Failure_Reports": 309,
+  "Vendors": 5,
+  "Technicians": 13,
+  "Repairs": 326,
+  "Spare_Parts": 41,
+  "Repair_Parts": 258,
+  "Failure_Audit": 1828
+ },
+ "showcase": [
+  {
+   "id": 1,
+   "title": "Equipment inventory per laboratory and status",
+   "topic": "GROUP BY, conditional aggregation, JOIN",
+   "sql": "SELECT l.lab_name,\n       COUNT(*)                                AS total,\n       SUM(e.equipment_status = 'working')     AS working,\n       SUM(e.equipment_status = 'under_repair') AS under_repair,\n       SUM(e.equipment_status = 'out_of_service') AS out_of_service,\n       SUM(e.equipment_status = 'retired')     AS retired\n  FROM Laboratories l\n  JOIN Equipment e ON e.lab_id = l.lab_id\n GROUP BY l.lab_name\n ORDER BY total DESC",
+   "result": {
+    "columns": [
+     "lab_name",
+     "total",
+     "working",
+     "under_repair",
+     "out_of_service",
+     "retired"
+    ],
+    "rows": [
+     [
+      "Computer Networks Lab",
+      22,
+      17,
+      3,
+      2,
+      0
+     ],
+     [
+      "Microcontroller & Embedded Lab",
+      22,
+      16,
+      3,
+      3,
+      0
+     ],
+     [
+      "Digital Electronics Lab",
+      21,
+      15,
+      4,
+      2,
+      0
+     ],
+     [
+      "Programming Lab",
+      21,
+      17,
+      1,
+      2,
+      1
+     ],
+     [
+      "Database Systems Lab",
+      20,
+      13,
+      4,
+      2,
+      1
+     ],
+     [
+      "Analog & Communication Lab",
+      18,
+      14,
+      2,
+      2,
+      0
+     ],
+     [
+      "Power Electronics Lab",
+      18,
+      16,
+      1,
+      0,
+      1
+     ],
+     [
+      "Metrology & Measurements Lab",
+      8,
+      7,
+      1,
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": 2,
+   "title": "Open failure reports with reporter and current technician",
+   "topic": "multi-table JOIN, LEFT JOIN, view",
+   "sql": "SELECT failure_id, reported_date, lab_name, equipment_name, severity, report_status,\n       reporter_name, current_technician, current_vendor\n  FROM v_open_failures\n ORDER BY FIELD(severity,'critical','high','medium','low'), reported_date",
+   "result": {
+    "columns": [
+     "failure_id",
+     "reported_date",
+     "lab_name",
+     "equipment_name",
+     "severity",
+     "report_status",
+     "reporter_name",
+     "current_technician",
+     "current_vendor"
+    ],
+    "rows": [
+     [
+      294,
+      "2026-11-28",
+      "Computer Networks Lab",
+      "Integrated Services Router",
+      "critical",
+      "assigned",
+      "Siddharth Kulkarni",
+      "Deepak Naik",
+      null
+     ],
+     [
+      284,
+      "2026-11-10",
+      "Digital Electronics Lab",
+      "Digital Storage Oscilloscope",
+      "high",
+      "in_progress",
+      "Bhavana Prasad",
+      "Harini Kulkarni",
+      "Precision Instruments Service Centre"
+     ],
+     [
+      285,
+      "2026-11-11",
+      "Computer Networks Lab",
+      "24-port Managed Switch",
+      "high",
+      "in_progress",
+      "Kavya Naik",
+      "Deepak Naik",
+      null
+     ],
+     [
+      296,
+      "2026-11-28",
+      "Database Systems Lab",
+      "Desktop PC",
+      "high",
+      "in_progress",
+      "Keerthi Naik",
+      "Hemant Naik",
+      "Bengaluru Systems Care"
+     ],
+     [
+      295,
+      "2026-11-28",
+      "Power Electronics Lab",
+      "Power Quality Analyzer",
+      "high",
+      "assigned",
+      "Meera Verma",
+      "Varun Gowda",
+      null
+     ],
+     [
+      302,
+      "2026-11-29",
+      "Analog & Communication Lab",
+      "Triple Output Power Supply",
+      "high",
+      "in_progress",
+      "Arjun Sharma",
+      "Sowmya Menon",
+      "Precision Instruments Service Centre"
+     ],
+     [
+      306,
+      "2026-12-02",
+      "Digital Electronics Lab",
+      "Digital Storage Oscilloscope",
+      "high",
+      "assigned",
+      "Sneha Desai",
+      "Varun Gowda",
+      null
+     ],
+     [
+      309,
+      "2026-12-03",
+      "Power Electronics Lab",
+      "Digital Storage Oscilloscope",
+      "high",
+      "reported",
+      "Meera Verma",
+      null,
+      null
+     ],
+     [
+      286,
+      "2026-11-12",
+      "Microcontroller & Embedded Lab",
+      "Desktop PC",
+      "medium",
+      "in_progress",
+      "Harini Pillai",
+      "Anjali Shetty",
+      null
+     ],
+     [
+      287,
+      "2026-11-14",
+      "Microcontroller & Embedded Lab",
+      "8051 Trainer Kit",
+      "medium",
+      "in_progress",
+      "Neha Prasad",
+      "Aditya Naik",
+      null
+     ],
+     [
+      288,
+      "2026-11-17",
+      "Computer Networks Lab",
+      "Desktop PC",
+      "medium",
+      "in_progress",
+      "Kavya Naik",
+      "Tejas Nair",
+      "Bengaluru Systems Care"
+     ],
+     [
+      297,
+      "2026-11-28",
+      "Power Electronics Lab",
+      "Handheld Multimeter",
+      "medium",
+      "reported",
+      "Ishita Rao",
+      null,
+      null
+     ],
+     [
+      301,
+      "2026-11-29",
+      "Programming Lab",
+      "Desktop PC",
+      "medium",
+      "assigned",
+      "Anjali Acharya",
+      "Hemant Naik",
+      "Bengaluru Systems Care"
+     ],
+     [
+      299,
+      "2026-11-29",
+      "Analog & Communication Lab",
+      "Digital Storage Oscilloscope",
+      "medium",
+      "assigned",
+      "Rekha Iyer",
+      "Varun Gowda",
+      null
+     ],
+     [
+      300,
+      "2026-11-29",
+      "Microcontroller & Embedded Lab",
+      "MSP430 LaunchPad Kit",
+      "medium",
+      "assigned",
+      "Neha Shetty",
+      "Priya Acharya",
+      null
+     ],
+     [
+      303,
+      "2026-11-30",
+      "Computer Networks Lab",
+      "LCD Projector",
+      "medium",
+      "reported",
+      "Neha Verma",
+      null,
+      null
+     ],
+     [
+      304,
+      "2026-12-01",
+      "Database Systems Lab",
+      "LCD Projector",
+      "medium",
+      "in_progress",
+      "Keerthi Naik",
+      "Mohan Kamath",
+      null
+     ],
+     [
+      305,
+      "2026-12-02",
+      "Digital Electronics Lab",
+      "Dual DC Power Supply",
+      "medium",
+      "in_progress",
+      "Bhavana Prasad",
+      "Priya Acharya",
+      null
+     ],
+     [
+      308,
+      "2026-12-03",
+      "Microcontroller & Embedded Lab",
+      "MSP430 LaunchPad Kit",
+      "medium",
+      "reported",
+      "Hemant Gowda",
+      null,
+      null
+     ],
+     [
+      291,
+      "2026-11-25",
+      "Database Systems Lab",
+      "Laser Printer",
+      "low",
+      "assigned",
+      "Yash Kulkarni",
+      "Aditya Naik",
+      null
+     ],
+     [
+      292,
+      "2026-11-26",
+      "Microcontroller & Embedded Lab",
+      "MSP430 LaunchPad Kit",
+      "low",
+      "reported",
+      "Naveen Joshi",
+      null,
+      null
+     ],
+     [
+      293,
+      "2026-11-27",
+      "Database Systems Lab",
+      "Desktop PC",
+      "low",
+      "assigned",
+      "Siddharth Kulkarni",
+      "Tejas Nair",
+      "Bengaluru Systems Care"
+     ],
+     [
+      298,
+      "2026-11-29",
+      "Metrology & Measurements Lab",
+      "Surface Roughness Tester",
+      "low",
+      "in_progress",
+      "Nandini Rao",
+      "Sowmya Menon",
+      "Precision Instruments Service Centre"
+     ],
+     [
+      307,
+      "2026-12-02",
+      "Digital Electronics Lab",
+      "Function Generator",
+      "low",
+      "assigned",
+      "Sahana Rao",
+      "Harini Kulkarni",
+      "Precision Instruments Service Centre"
+     ]
+    ]
+   }
+  },
+  {
+   "id": 3,
+   "title": "Top 10 equipment by number of failures",
+   "topic": "aggregation, ORDER BY, LIMIT",
+   "sql": "SELECT e.equipment_id, e.equipment_name, e.serial_number, l.lab_name, COUNT(f.failure_id) AS failures\n  FROM Equipment e\n  JOIN Laboratories l ON l.lab_id = e.lab_id\n  JOIN Failure_Reports f ON f.equipment_id = e.equipment_id\n GROUP BY e.equipment_id, e.equipment_name, e.serial_number, l.lab_name\n ORDER BY failures DESC\n LIMIT 10",
+   "result": {
+    "columns": [
+     "equipment_id",
+     "equipment_name",
+     "serial_number",
+     "lab_name",
+     "failures"
+    ],
+    "rows": [
+     [
+      39,
+      "24-port Gigabit Switch",
+      "TP-TL-S-794779",
+      "Database Systems Lab",
+      26
+     ],
+     [
+      76,
+      "Triple Output Power Supply",
+      "KEI2231-894055",
+      "Digital Electronics Lab",
+      11
+     ],
+     [
+      98,
+      "Triple Output Power Supply",
+      "KEI2231-887856",
+      "Analog & Communication Lab",
+      9
+     ],
+     [
+      105,
+      "MSP430 LaunchPad Kit",
+      "TEXMSP--856138",
+      "Microcontroller & Embedded Lab",
+      9
+     ],
+     [
+      14,
+      "Desktop PC",
+      "LENTHIN-147434",
+      "Computer Networks Lab",
+      8
+     ],
+     [
+      118,
+      "Desktop PC",
+      "HPPROD-691793",
+      "Microcontroller & Embedded Lab",
+      6
+     ],
+     [
+      38,
+      "Desktop PC",
+      "LENTHIN-130192",
+      "Database Systems Lab",
+      6
+     ],
+     [
+      50,
+      "Desktop PC",
+      "LENTHIN-413562",
+      "Programming Lab",
+      5
+     ],
+     [
+      7,
+      "Desktop PC",
+      "LENTHIN-177000",
+      "Computer Networks Lab",
+      5
+     ],
+     [
+      65,
+      "Digital Storage Oscilloscope",
+      "TEKTBS1-522648",
+      "Digital Electronics Lab",
+      5
+     ]
+    ]
+   }
+  },
+  {
+   "id": 4,
+   "title": "Mean time between failures per equipment (window function LAG)",
+   "topic": "window functions, CTE",
+   "sql": "WITH gaps AS (\n    SELECT equipment_id, reported_date,\n           DATEDIFF(reported_date, LAG(reported_date) OVER (PARTITION BY equipment_id ORDER BY reported_date)) AS gap_days\n      FROM Failure_Reports\n)\nSELECT e.equipment_name, e.model_number, l.lab_name,\n       COUNT(g.gap_days) + 1          AS failures,\n       ROUND(AVG(g.gap_days), 1)      AS mtbf_days,\n       MIN(g.gap_days)                AS shortest_gap\n  FROM gaps g\n  JOIN Equipment e    ON e.equipment_id = g.equipment_id\n  JOIN Laboratories l ON l.lab_id = e.lab_id\n WHERE g.gap_days IS NOT NULL\n GROUP BY e.equipment_id, e.equipment_name, e.model_number, l.lab_name\nHAVING failures >= 3\n ORDER BY mtbf_days\n LIMIT 15",
+   "result": {
+    "columns": [
+     "equipment_name",
+     "model_number",
+     "lab_name",
+     "failures",
+     "mtbf_days",
+     "shortest_gap"
+    ],
+    "rows": [
+     [
+      "24-port Gigabit Switch",
+      "TL-SG1024",
+      "Database Systems Lab",
+      26,
+      22.8,
+      5
+     ],
+     [
+      "Triple Output Power Supply",
+      "2231A-30-3",
+      "Digital Electronics Lab",
+      11,
+      24.8,
+      10
+     ],
+     [
+      "Desktop PC",
+      "ThinkCentre M70q",
+      "Database Systems Lab",
+      6,
+      27.2,
+      14
+     ],
+     [
+      "MSP430 LaunchPad Kit",
+      "MSP-EXP430G2",
+      "Microcontroller & Embedded Lab",
+      9,
+      31.6,
+      7
+     ],
+     [
+      "Desktop PC",
+      "ThinkCentre M70q",
+      "Computer Networks Lab",
+      3,
+      66,
+      48
+     ],
+     [
+      "Desktop PC",
+      "ThinkCentre M70q",
+      "Computer Networks Lab",
+      4,
+      79,
+      26
+     ],
+     [
+      "Desktop PC",
+      "OptiPlex 7010",
+      "Database Systems Lab",
+      3,
+      81,
+      29
+     ],
+     [
+      "Triple Output Power Supply",
+      "2231A-30-3",
+      "Analog & Communication Lab",
+      9,
+      81.4,
+      15
+     ],
+     [
+      "Desktop PC",
+      "ProDesk 400 G9",
+      "Microcontroller & Embedded Lab",
+      6,
+      93.2,
+      30
+     ],
+     [
+      "Desktop PC",
+      "ThinkCentre M70q",
+      "Computer Networks Lab",
+      8,
+      94.4,
+      27
+     ],
+     [
+      "Digital Storage Oscilloscope",
+      "TBS1102C",
+      "Digital Electronics Lab",
+      5,
+      106.5,
+      46
+     ],
+     [
+      "Online UPS 1.5 kVA",
+      "SMT1500I",
+      "Computer Networks Lab",
+      4,
+      107.3,
+      66
+     ],
+     [
+      "MSP430 LaunchPad Kit",
+      "MSP-EXP430G2",
+      "Microcontroller & Embedded Lab",
+      3,
+      113,
+      54
+     ],
+     [
+      "Desktop PC",
+      "ThinkCentre M70q",
+      "Computer Networks Lab",
+      4,
+      116.7,
+      79
+     ],
+     [
+      "Desktop PC",
+      "ThinkCentre M70q",
+      "Database Systems Lab",
+      3,
+      123,
+      103
+     ]
+    ]
+   }
+  },
+  {
+   "id": 5,
+   "title": "Mean time to repair by laboratory (derived downtime_days)",
+   "topic": "derived attribute, stored function, AVG",
+   "sql": "SELECT lab_name,\n       COUNT(*)                     AS completed_repairs,\n       ROUND(AVG(downtime_days), 1) AS mttr_days,\n       MAX(downtime_days)           AS longest_repair_days\n  FROM v_repair_details\n WHERE completion_date IS NOT NULL\n GROUP BY lab_name\n ORDER BY mttr_days DESC",
+   "result": {
+    "columns": [
+     "lab_name",
+     "completed_repairs",
+     "mttr_days",
+     "longest_repair_days"
+    ],
+    "rows": [
+     [
+      "Metrology & Measurements Lab",
+      6,
+      11.3,
+      16
+     ],
+     [
+      "Digital Electronics Lab",
+      37,
+      7.4,
+      15
+     ],
+     [
+      "Power Electronics Lab",
+      23,
+      7.4,
+      17
+     ],
+     [
+      "Computer Networks Lab",
+      47,
+      7,
+      15
+     ],
+     [
+      "Analog & Communication Lab",
+      20,
+      4.6,
+      12
+     ],
+     [
+      "Programming Lab",
+      40,
+      4.2,
+      15
+     ],
+     [
+      "Database Systems Lab",
+      70,
+      3.9,
+      14
+     ],
+     [
+      "Microcontroller & Embedded Lab",
+      64,
+      3,
+      13
+     ]
+    ]
+   }
+  },
+  {
+   "id": 6,
+   "title": "Monthly repair spend (service + parts) for the last 12 months",
+   "topic": "date functions, GROUP BY expression, ROLLUP",
+   "sql": "SELECT COALESCE(month, 'TOTAL') AS month,\n       SUM(repair_cost) AS service_charges,\n       SUM(parts_cost)  AS parts_cost,\n       SUM(total_cost)  AS total_cost\n  FROM (SELECT DATE_FORMAT(start_date, '%Y-%m') AS month, repair_cost, parts_cost, total_cost\n          FROM v_repair_details\n         WHERE start_date >= CURDATE() - INTERVAL 12 MONTH) m\n GROUP BY month WITH ROLLUP",
+   "result": {
+    "columns": [
+     "month",
+     "service_charges",
+     "parts_cost",
+     "total_cost"
+    ],
+    "rows": [
+     [
+      "2025-12",
+      5150,
+      11460,
+      16610
+     ],
+     [
+      "2026-01",
+      400,
+      7370,
+      7770
+     ],
+     [
+      "2026-02",
+      5150,
+      4070,
+      9220
+     ],
+     [
+      "2026-03",
+      2900,
+      8410,
+      11310
+     ],
+     [
+      "2026-04",
+      11950,
+      17140,
+      29090
+     ],
+     [
+      "2026-05",
+      9700,
+      27570,
+      37270
+     ],
+     [
+      "2026-06",
+      12250,
+      23350,
+      35600
+     ],
+     [
+      "2026-07",
+      11500,
+      6810,
+      18310
+     ],
+     [
+      "2026-08",
+      6950,
+      4560,
+      11510
+     ],
+     [
+      "2026-09",
+      7200,
+      24190,
+      31390
+     ],
+     [
+      "2026-10",
+      3000,
+      24120,
+      27120
+     ],
+     [
+      "2026-11",
+      550,
+      1130,
+      1680
+     ],
+     [
+      "2026-12",
+      0,
+      0,
+      0
+     ],
+     [
+      "TOTAL",
+      76700,
+      160180,
+      236880
+     ]
+    ]
+   }
+  },
+  {
+   "id": 7,
+   "title": "Spare parts not used in any repair in the last 6 months",
+   "topic": "NOT EXISTS (anti-join)",
+   "sql": "SELECT sp.part_number, sp.part_name, sp.unit_cost\n  FROM Spare_Parts sp\n WHERE NOT EXISTS (SELECT 1 FROM Repair_Parts rp\n                     JOIN Repairs r ON r.repair_id = rp.repair_id\n                    WHERE rp.part_id = sp.part_id\n                      AND r.start_date >= CURDATE() - INTERVAL 6 MONTH)\n ORDER BY sp.unit_cost DESC",
+   "result": {
+    "columns": [
+     "part_number",
+     "part_name",
+     "unit_cost"
+    ],
+    "rows": [
+     [
+      "LT-PRJ-LAMP",
+      "Projector lamp",
+      7400
+     ],
+     [
+      "LT-PA-BAT",
+      "Analyzer Li-ion battery pack",
+      6800
+     ],
+     [
+      "LT-LCD-MOD",
+      "Instrument LCD display module",
+      6200
+     ],
+     [
+      "LT-PRN-FUSR",
+      "Printer fuser unit",
+      5600
+     ],
+     [
+      "LT-CLAMP-PRB",
+      "Current clamp probe",
+      5400
+     ],
+     [
+      "LT-PSU-450",
+      "450W SMPS power supply",
+      2450
+     ],
+     [
+      "LT-UPS-BAT",
+      "12V 9Ah SMF UPS battery",
+      1950
+     ],
+     [
+      "LT-XFMR-15",
+      "Step-down transformer 15V",
+      1450
+     ],
+     [
+      "LT-NIC-1G",
+      "Gigabit PCIe network card",
+      900
+     ],
+     [
+      "LT-PRN-ROLL",
+      "Printer pickup roller",
+      850
+     ],
+     [
+      "LT-DMM-FUSE",
+      "DMM 10A ceramic fuse",
+      420
+     ],
+     [
+      "LT-TERM-BNP",
+      "Binding post terminal set",
+      240
+     ],
+     [
+      "LT-LCD-1602",
+      "16x2 character LCD",
+      210
+     ],
+     [
+      "LT-PWR-CORD",
+      "Mains power cord 1.5 m",
+      180
+     ],
+     [
+      "LT-MCU-8051",
+      "AT89S52 microcontroller IC",
+      120
+     ],
+     [
+      "LT-POT-10K",
+      "Precision trim potentiometer",
+      110
+     ]
+    ]
+   }
+  },
+  {
+   "id": 8,
+   "title": "Technicians whose average repair time beats the overall average",
+   "topic": "correlated subquery vs scalar subquery",
+   "sql": "SELECT t.name, t.technician_type, COALESCE(v.vendor_name, 'In-house') AS employer,\n       ROUND(AVG(DATEDIFF(r.completion_date, r.start_date)), 1) AS avg_days,\n       COUNT(*) AS jobs\n  FROM Technicians t\n  JOIN Repairs r      ON r.technician_id = t.technician_id AND r.completion_date IS NOT NULL\n  LEFT JOIN Vendors v ON v.vendor_id = t.vendor_id\n GROUP BY t.technician_id, t.name, t.technician_type, v.vendor_name\nHAVING avg_days < (SELECT AVG(DATEDIFF(completion_date, start_date)) FROM Repairs WHERE completion_date IS NOT NULL)\n ORDER BY avg_days",
+   "result": {
+    "columns": [
+     "name",
+     "technician_type",
+     "employer",
+     "avg_days",
+     "jobs"
+    ],
+    "rows": [
+     [
+      "Aditya Naik",
+      "internal",
+      "In-house",
+      1.9,
+      39
+     ],
+     [
+      "Anjali Shetty",
+      "internal",
+      "In-house",
+      2.1,
+      32
+     ],
+     [
+      "Priya Acharya",
+      "internal",
+      "In-house",
+      2.1,
+      29
+     ],
+     [
+      "Deepak Naik",
+      "internal",
+      "In-house",
+      2.2,
+      43
+     ],
+     [
+      "Mohan Kamath",
+      "internal",
+      "In-house",
+      2.7,
+      10
+     ],
+     [
+      "Varun Gowda",
+      "internal",
+      "In-house",
+      3.5,
+      8
+     ]
+    ]
+   }
+  },
+  {
+   "id": 9,
+   "title": "Internal vs external technicians: speed and cost",
+   "topic": "GROUP BY on enum, CASE",
+   "sql": "SELECT t.technician_type,\n       COUNT(*)                         AS repairs,\n       ROUND(AVG(rd.downtime_days), 1)  AS avg_downtime_days,\n       ROUND(AVG(rd.total_cost), 0)     AS avg_total_cost,\n       SUM(rd.repair_outcome = 'not_repairable') AS not_repairable\n  FROM v_repair_details rd\n  JOIN Technicians t ON t.technician_id = rd.technician_id\n WHERE rd.completion_date IS NOT NULL\n GROUP BY t.technician_type",
+   "result": {
+    "columns": [
+     "technician_type",
+     "repairs",
+     "avg_downtime_days",
+     "avg_total_cost",
+     "not_repairable"
+    ],
+    "rows": [
+     [
+      "internal",
+      161,
+      2.2,
+      1423,
+      9
+     ],
+     [
+      "external",
+      146,
+      8.3,
+      2799,
+      7
+     ]
+    ]
+   }
+  },
+  {
+   "id": 10,
+   "title": "Failure types per equipment category (pivot)",
+   "topic": "pivot with SUM(CASE ...)",
+   "sql": "SELECT e.category,\n       SUM(f.failure_type = 'electrical')   AS electrical,\n       SUM(f.failure_type = 'power_supply') AS power_supply,\n       SUM(f.failure_type = 'display')      AS display,\n       SUM(f.failure_type = 'software')     AS software,\n       SUM(f.failure_type = 'mechanical')   AS mechanical,\n       SUM(f.failure_type = 'calibration')  AS calibration,\n       SUM(f.failure_type = 'network')      AS network,\n       SUM(f.failure_type = 'overheating')  AS overheating,\n       COUNT(*)                             AS total\n  FROM Failure_Reports f\n  JOIN Equipment e ON e.equipment_id = f.equipment_id\n GROUP BY e.category\n ORDER BY total DESC",
+   "result": {
+    "columns": [
+     "category",
+     "electrical",
+     "power_supply",
+     "display",
+     "software",
+     "mechanical",
+     "calibration",
+     "network",
+     "overheating",
+     "total"
+    ],
+    "rows": [
+     [
+      "Desktop Computer",
+      0,
+      20,
+      29,
+      28,
+      16,
+      0,
+      16,
+      21,
+      130
+     ],
+     [
+      "DC Power Supply",
+      10,
+      13,
+      0,
+      0,
+      13,
+      12,
+      0,
+      0,
+      48
+     ],
+     [
+      "Microcontroller Kit",
+      6,
+      7,
+      0,
+      11,
+      0,
+      0,
+      0,
+      0,
+      32
+     ],
+     [
+      "Network Switch",
+      0,
+      8,
+      0,
+      0,
+      0,
+      0,
+      15,
+      7,
+      30
+     ],
+     [
+      "Oscilloscope",
+      2,
+      3,
+      9,
+      0,
+      3,
+      4,
+      0,
+      0,
+      21
+     ],
+     [
+      "Projector",
+      1,
+      0,
+      4,
+      0,
+      0,
+      0,
+      0,
+      6,
+      11
+     ],
+     [
+      "Digital Multimeter",
+      2,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      7
+     ],
+     [
+      "Function Generator",
+      1,
+      2,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      6
+     ],
+     [
+      "Metrology Instrument",
+      0,
+      0,
+      0,
+      0,
+      4,
+      2,
+      0,
+      0,
+      6
+     ],
+     [
+      "Power Analyzer",
+      0,
+      2,
+      0,
+      0,
+      0,
+      4,
+      0,
+      0,
+      6
+     ],
+     [
+      "UPS",
+      5,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      6
+     ],
+     [
+      "Printer",
+      2,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      5
+     ],
+     [
+      "Router",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": 11,
+   "title": "Repeated-failure alerts (view)",
+   "topic": "view with HAVING and correlated subquery",
+   "sql": "SELECT * FROM v_repeat_failure_alerts ORDER BY failures_365d DESC",
+   "result": {
+    "columns": [
+     "equipment_id",
+     "equipment_name",
+     "model_number",
+     "serial_number",
+     "lab_id",
+     "lab_name",
+     "failures_365d",
+     "last_failure",
+     "recurring_type"
+    ],
+    "rows": [
+     [
+      39,
+      "24-port Gigabit Switch",
+      "TL-SG1024",
+      "TP-TL-S-794779",
+      2,
+      "Database Systems Lab",
+      21,
+      "2026-10-07",
+      "network"
+     ],
+     [
+      105,
+      "MSP430 LaunchPad Kit",
+      "MSP-EXP430G2",
+      "TEXMSP--856138",
+      6,
+      "Microcontroller & Embedded Lab",
+      8,
+      "2026-06-26",
+      null
+     ],
+     [
+      98,
+      "Triple Output Power Supply",
+      "2231A-30-3",
+      "KEI2231-887856",
+      5,
+      "Analog & Communication Lab",
+      7,
+      "2026-11-01",
+      "mechanical"
+     ],
+     [
+      14,
+      "Desktop PC",
+      "ThinkCentre M70q",
+      "LENTHIN-147434",
+      1,
+      "Computer Networks Lab",
+      5,
+      "2026-10-14",
+      null
+     ],
+     [
+      76,
+      "Triple Output Power Supply",
+      "2231A-30-3",
+      "KEI2231-894055",
+      4,
+      "Digital Electronics Lab",
+      5,
+      "2026-03-20",
+      null
+     ],
+     [
+      1,
+      "Desktop PC",
+      "ThinkCentre M70q",
+      "LENTHIN-146828",
+      1,
+      "Computer Networks Lab",
+      3,
+      "2026-10-17",
+      null
+     ],
+     [
+      3,
+      "Desktop PC",
+      "ThinkCentre M70q",
+      "LENTHIN-672316",
+      1,
+      "Computer Networks Lab",
+      3,
+      "2026-07-17",
+      null
+     ],
+     [
+      7,
+      "Desktop PC",
+      "ThinkCentre M70q",
+      "LENTHIN-177000",
+      1,
+      "Computer Networks Lab",
+      3,
+      "2026-11-17",
+      null
+     ],
+     [
+      9,
+      "Desktop PC",
+      "OptiPlex 7010",
+      "DELOPTI-815961",
+      1,
+      "Computer Networks Lab",
+      3,
+      "2026-10-04",
+      "network"
+     ],
+     [
+      11,
+      "Desktop PC",
+      "ThinkCentre M70q",
+      "LENTHIN-261365",
+      1,
+      "Computer Networks Lab",
+      3,
+      "2026-04-01",
+      null
+     ],
+     [
+      20,
+      "LCD Projector",
+      "EB-X51",
+      "EPSEB-X-197642",
+      1,
+      "Computer Networks Lab",
+      3,
+      "2026-11-30",
+      null
+     ],
+     [
+      21,
+      "Online UPS 1.5 kVA",
+      "SMT1500I",
+      "APCSMT1-468785",
+      1,
+      "Computer Networks Lab",
+      3,
+      "2026-09-17",
+      null
+     ],
+     [
+      65,
+      "Digital Storage Oscilloscope",
+      "TBS1102C",
+      "TEKTBS1-522648",
+      4,
+      "Digital Electronics Lab",
+      3,
+      "2026-11-10",
+      null
+     ],
+     [
+      118,
+      "Desktop PC",
+      "ProDesk 400 G9",
+      "HPPROD-691793",
+      6,
+      "Microcontroller & Embedded Lab",
+      3,
+      "2026-06-03",
+      null
+     ],
+     [
+      107,
+      "MSP430 LaunchPad Kit",
+      "MSP-EXP430G2",
+      "TEXMSP--874952",
+      6,
+      "Microcontroller & Embedded Lab",
+      2,
+      "2026-11-17",
+      "power_supply"
+     ]
+    ]
+   }
+  },
+  {
+   "id": 12,
+   "title": "Warranty alerts (view)",
+   "topic": "date arithmetic, EXISTS",
+   "sql": "SELECT * FROM v_warranty_alerts ORDER BY days_left",
+   "result": {
+    "columns": [
+     "equipment_id",
+     "equipment_name",
+     "serial_number",
+     "model_number",
+     "lab_id",
+     "lab_name",
+     "warranty_expiry",
+     "days_left",
+     "alert_type"
+    ],
+    "rows": [
+     [
+      30,
+      "Desktop PC",
+      "LENTHIN-326110",
+      "ThinkCentre M70q",
+      2,
+      "Database Systems Lab",
+      "2026-12-08",
+      5,
+      "expiring"
+     ],
+     [
+      97,
+      "Triple Output Power Supply",
+      "KEI2231-234206",
+      "2231A-30-3",
+      5,
+      "Analog & Communication Lab",
+      "2026-12-09",
+      6,
+      "expiring"
+     ],
+     [
+      137,
+      "Digital Storage Oscilloscope",
+      "TEKTBS1-149298",
+      "TBS1102C",
+      7,
+      "Power Electronics Lab",
+      "2026-12-14",
+      11,
+      "expiring"
+     ],
+     [
+      130,
+      "Dual DC Power Supply",
+      "APLLD32-715056",
+      "LD3205",
+      7,
+      "Power Electronics Lab",
+      "2026-12-19",
+      16,
+      "expiring"
+     ],
+     [
+      148,
+      "Surface Roughness Tester",
+      "MITSJ-2-953966",
+      "SJ-210",
+      8,
+      "Metrology & Measurements Lab",
+      "2026-12-19",
+      16,
+      "expiring"
+     ],
+     [
+      7,
+      "Desktop PC",
+      "LENTHIN-177000",
+      "ThinkCentre M70q",
+      1,
+      "Computer Networks Lab",
+      "2027-01-04",
+      32,
+      "expiring"
+     ],
+     [
+      81,
+      "Digital Multimeter",
+      "FLU87V-814227",
+      "87V",
+      4,
+      "Digital Electronics Lab",
+      "2027-01-04",
+      32,
+      "expiring"
+     ],
+     [
+      83,
+      "Digital Multimeter",
+      "FLU87V-342592",
+      "87V",
+      4,
+      "Digital Electronics Lab",
+      "2027-01-04",
+      32,
+      "expiring"
+     ],
+     [
+      46,
+      "Desktop PC",
+      "DELOPTI-460382",
+      "OptiPlex 7010",
+      3,
+      "Programming Lab",
+      "2027-01-06",
+      34,
+      "expiring"
+     ],
+     [
+      79,
+      "Dual DC Power Supply",
+      "APLLD32-682761",
+      "LD3205",
+      4,
+      "Digital Electronics Lab",
+      "2027-01-14",
+      42,
+      "expiring"
+     ],
+     [
+      146,
+      "Surface Roughness Tester",
+      "MITSJ-2-694428",
+      "SJ-210",
+      8,
+      "Metrology & Measurements Lab",
+      "2027-01-22",
+      50,
+      "expiring"
+     ],
+     [
+      78,
+      "Dual DC Power Supply",
+      "APLLD32-639955",
+      "LD3205",
+      4,
+      "Digital Electronics Lab",
+      "2027-01-24",
+      52,
+      "expiring"
+     ]
+    ]
+   }
+  },
+  {
+   "id": 13,
+   "title": "Equipment that failed again within 30 days of a repair",
+   "topic": "self-join",
+   "sql": "SELECT e.equipment_name, e.serial_number, f1.failure_id AS first_failure, r.completion_date AS repaired_on,\n       f2.failure_id AS next_failure, f2.reported_date AS failed_again_on,\n       DATEDIFF(f2.reported_date, r.completion_date) AS days_later\n  FROM Failure_Reports f1\n  JOIN Repairs r          ON r.failure_id = f1.failure_id AND r.completion_date IS NOT NULL\n  JOIN Failure_Reports f2 ON f2.equipment_id = f1.equipment_id\n                         AND f2.reported_date > r.completion_date\n                         AND f2.reported_date <= r.completion_date + INTERVAL 30 DAY\n  JOIN Equipment e        ON e.equipment_id = f1.equipment_id\n ORDER BY days_later",
+   "result": {
+    "columns": [
+     "equipment_name",
+     "serial_number",
+     "first_failure",
+     "repaired_on",
+     "next_failure",
+     "failed_again_on",
+     "days_later"
+    ],
+    "rows": [
+     [
+      "Dual DC Power Supply",
+      "APLLD32-852077",
+      141,
+      "2025-12-02",
+      148,
+      "2025-12-05",
+      3
+     ],
+     [
+      "24-port Gigabit Switch",
+      "TP-TL-S-794779",
+      246,
+      "2026-08-01",
+      250,
+      "2026-08-04",
+      3
+     ],
+     [
+      "24-port Gigabit Switch",
+      "TP-TL-S-794779",
+      208,
+      "2026-05-03",
+      210,
+      "2026-05-06",
+      3
+     ],
+     [
+      "24-port Gigabit Switch",
+      "TP-TL-S-794779",
+      234,
+      "2026-06-29",
+      238,
+      "2026-07-03",
+      4
+     ],
+     [
+      "Desktop PC",
+      "LENTHIN-130192",
+      75,
+      "2025-06-28",
+      83,
+      "2025-07-02",
+      4
+     ],
+     [
+      "24-port Gigabit Switch",
+      "TP-TL-S-794779",
+      254,
+      "2026-08-19",
+      256,
+      "2026-08-23",
+      4
+     ],
+     [
+      "24-port Gigabit Switch",
+      "TP-TL-S-794779",
+      199,
+      "2026-04-16",
+      204,
+      "2026-04-20",
+      4
+     ],
+     [
+      "Triple Output Power Supply",
+      "KEI2231-894055",
+      136,
+      "2025-11-14",
+      142,
+      "2025-11-18",
+      4
+     ],
+     [
+      "MSP430 LaunchPad Kit",
+      "TEXMSP--856138",
+      226,
+      "2026-06-12",
+      230,
+      "2026-06-17",
+      5
+     ],
+     [
+      "MSP430 LaunchPad Kit",
+      "TEXMSP--856138",
+      185,
+      "2026-03-12",
+      189,
+      "2026-03-17",
+      5
+     ],
+     [
+      "24-port Gigabit Switch",
+      "TP-TL-S-794779",
+      256,
+      "2026-08-29",
+      259,
+      "2026-09-03",
+      5
+     ],
+     [
+      "24-port Gigabit Switch",
+      "TP-TL-S-794779",
+      210,
+      "2026-05-10",
+      215,
+      "2026-05-15",
+      5
+     ],
+     [
+      "MSP430 LaunchPad Kit",
+      "TEXMSP--856138",
+      211,
+      "2026-05-12",
+      217,
+      "2026-05-17",
+      5
+     ],
+     [
+      "24-port Gigabit Switch",
+      "TP-TL-S-794779",
+      231,
+      "2026-06-20",
+      234,
+      "2026-06-25",
+      5
+     ],
+     [
+      "Triple Output Power Supply",
+      "KEI2231-894055",
+      142,
+      "2025-11-24",
+      146,
+      "2025-11-29",
+      5
+     ],
+     [
+      "24-port Gigabit Switch",
+      "TP-TL-S-794779",
+      157,
+      "2026-01-03",
+      160,
+      "2026-01-09",
+      6
+     ],
+     [
+      "24-port Gigabit Switch",
+      "TP-TL-S-794779",
+      259,
+      "2026-09-09",
+      265,
+      "2026-09-15",
+      6
+     ],
+     [
+      "24-port Gigabit Switch",
+      "TP-TL-S-794779",
+      225,
+      "2026-06-12",
+      231,
+      "2026-06-18",
+      6
+     ],
+     [
+      "24-port Gigabit Switch",
+      "TP-TL-S-794779",
+      250,
+      "2026-08-12",
+      254,
+      "2026-08-18",
+      6
+     ],
+     [
+      "MSP430 LaunchPad Kit",
+      "TEXMSP--856138",
+      189,
+      "2026-03-22",
+      193,
+      "2026-03-28",
+      6
+     ],
+     [
+      "24-port Gigabit Switch",
+      "TP-TL-S-794779",
+      265,
+      "2026-09-19",
+      272,
+      "2026-09-26",
+      7
+     ],
+     [
+      "Triple Output Power Supply",
+      "KEI2231-894055",
+      167,
+      "2026-02-06",
+      170,
+      "2026-02-13",
+      7
+     ],
+     [
+      "Triple Output Power Supply",
+      "KEI2231-894055",
+      183,
+      "2026-03-13",
+      191,
+      "2026-03-20",
+      7
+     ],
+     [
+      "MSP430 LaunchPad Kit",
+      "TEXMSP--856138",
+      230,
+      "2026-06-19",
+      235,
+      "2026-06-26",
+      7
+     ],
+     [
+      "24-port Gigabit Switch",
+      "TP-TL-S-794779",
+      243,
+      "2026-07-18",
+      246,
+      "2026-07-25",
+      7
+     ],
+     [
+      "24-port Gigabit Switch",
+      "TP-TL-S-794779",
+      272,
+      "2026-09-30",
+      276,
+      "2026-10-07",
+      7
+     ],
+     [
+      "Triple Output Power Supply",
+      "KEI2231-894055",
+      170,
+      "2026-03-02",
+      183,
+      "2026-03-10",
+      8
+     ],
+     [
+      "Triple Output Power Supply",
+      "KEI2231-894055",
+      119,
+      "2025-10-25",
+      136,
+      "2025-11-02",
+      8
+     ],
+     [
+      "24-port Gigabit Switch",
+      "TP-TL-S-794779",
+      238,
+      "2026-07-08",
+      243,
+      "2026-07-16",
+      8
+     ],
+     [
+      "24-port Gigabit Switch",
+      "TP-TL-S-794779",
+      204,
+      "2026-04-23",
+      208,
+      "2026-05-01",
+      8
+     ],
+     [
+      "Desktop PC",
+      "LENTHIN-130192",
+      75,
+      "2025-06-24",
+      83,
+      "2025-07-02",
+      8
+     ],
+     [
+      "24-port Gigabit Switch",
+      "TP-TL-S-794779",
+      250,
+      "2026-08-12",
+      256,
+      "2026-08-23",
+      11
+     ],
+     [
+      "Desktop PC",
+      "LENTHIN-947244",
+      27,
+      "2025-02-18",
+      33,
+      "2025-03-01",
+      11
+     ],
+     [
+      "24-port Gigabit Switch",
+      "TP-TL-S-794779",
+      215,
+      "2026-05-28",
+      225,
+      "2026-06-08",
+      11
+     ],
+     [
+      "Desktop PC",
+      "LENTHIN-130192",
+      59,
+      "2025-06-06",
+      75,
+      "2025-06-18",
+      12
+     ],
+     [
+      "24-port Gigabit Switch",
+      "TP-TL-S-794779",
+      208,
+      "2026-05-03",
+      215,
+      "2026-05-15",
+      12
+     ],
+     [
+      "24-port Gigabit Switch",
+      "TP-TL-S-794779",
+      231,
+      "2026-06-20",
+      238,
+      "2026-07-03",
+      13
+     ],
+     [
+      "Dual DC Power Supply",
+      "APLLD32-852077",
+      141,
+      "2025-11-22",
+      148,
+      "2025-12-05",
+      13
+     ],
+     [
+      "24-port Gigabit Switch",
+      "TP-TL-S-794779",
+      204,
+      "2026-04-23",
+      210,
+      "2026-05-06",
+      13
+     ],
+     [
+      "24-port Gigabit Switch",
+      "TP-TL-S-794779",
+      225,
+      "2026-06-12",
+      234,
+      "2026-06-25",
+      13
+     ],
+     [
+      "Triple Output Power Supply",
+      "KEI2231-887856",
+      261,
+      "2026-09-12",
+      271,
+      "2026-09-26",
+      14
+     ],
+     [
+      "MSP430 LaunchPad Kit",
+      "TEXMSP--856138",
+      226,
+      "2026-06-12",
+      235,
+      "2026-06-26",
+      14
+     ],
+     [
+      "Desktop PC",
+      "LENTHIN-368565",
+      95,
+      "2025-07-29",
+      104,
+      "2025-08-12",
+      14
+     ],
+     [
+      "Triple Output Power Supply",
+      "KEI2231-887856",
+      257,
+      "2026-08-27",
+      261,
+      "2026-09-11",
+      15
+     ],
+     [
+      "Triple Output Power Supply",
+      "KEI2231-894055",
+      146,
+      "2025-12-16",
+      156,
+      "2025-12-31",
+      15
+     ],
+     [
+      "Triple Output Power Supply",
+      "KEI2231-894055",
+      136,
+      "2025-11-14",
+      146,
+      "2025-11-29",
+      15
+     ],
+     [
+      "24-port Gigabit Switch",
+      "TP-TL-S-794779",
+      199,
+      "2026-04-16",
+      208,
+      "2026-05-01",
+      15
+     ],
+     [
+      "24-port Gigabit Switch",
+      "TP-TL-S-794779",
+      254,
+      "2026-08-19",
+      259,
+      "2026-09-03",
+      15
+     ],
+     [
+      "MSP430 LaunchPad Kit",
+      "TEXMSP--856138",
+      185,
+      "2026-03-12",
+      193,
+      "2026-03-28",
+      16
+     ],
+     [
+      "Triple Output Power Supply",
+      "KEI2231-887856",
+      150,
+      "2025-12-11",
+      155,
+      "2025-12-27",
+      16
+     ],
+     [
+      "24-port Gigabit Switch",
+      "TP-TL-S-794779",
+      234,
+      "2026-06-29",
+      243,
+      "2026-07-16",
+      17
+     ],
+     [
+      "24-port Gigabit Switch",
+      "TP-TL-S-794779",
+      238,
+      "2026-07-08",
+      246,
+      "2026-07-25",
+      17
+     ],
+     [
+      "24-port Gigabit Switch",
+      "TP-TL-S-794779",
+      243,
+      "2026-07-18",
+      250,
+      "2026-08-04",
+      17
+     ],
+     [
+      "24-port Gigabit Switch",
+      "TP-TL-S-794779",
+      246,
+      "2026-08-01",
+      254,
+      "2026-08-18",
+      17
+     ],
+     [
+      "24-port Gigabit Switch",
+      "TP-TL-S-794779",
+      259,
+      "2026-09-09",
+      272,
+      "2026-09-26",
+      17
+     ],
+     [
+      "24-port Gigabit Switch",
+      "TP-TL-S-794779",
+      256,
+      "2026-08-29",
+      265,
+      "2026-09-15",
+      17
+     ],
+     [
+      "MSP430 LaunchPad Kit",
+      "TEXMSP--856138",
+      217,
+      "2026-05-23",
+      226,
+      "2026-06-10",
+      18
+     ],
+     [
+      "Triple Output Power Supply",
+      "KEI2231-894055",
+      156,
+      "2026-01-15",
+      167,
+      "2026-02-02",
+      18
+     ],
+     [
+      "Triple Output Power Supply",
+      "KEI2231-894055",
+      170,
+      "2026-03-02",
+      191,
+      "2026-03-20",
+      18
+     ],
+     [
+      "24-port Gigabit Switch",
+      "TP-TL-S-794779",
+      265,
+      "2026-09-19",
+      276,
+      "2026-10-07",
+      18
+     ],
+     [
+      "24-port Gigabit Switch",
+      "TP-TL-S-794779",
+      138,
+      "2025-11-10",
+      145,
+      "2025-11-29",
+      19
+     ],
+     [
+      "Desktop PC",
+      "HPPROD-832101",
+      198,
+      "2026-04-10",
+      207,
+      "2026-04-29",
+      19
+     ],
+     [
+      "24-port Gigabit Switch",
+      "TP-TL-S-794779",
+      199,
+      "2026-04-16",
+      210,
+      "2026-05-06",
+      20
+     ],
+     [
+      "Desktop PC",
+      "LENTHIN-261365",
+      149,
+      "2025-12-12",
+      158,
+      "2026-01-01",
+      20
+     ],
+     [
+      "MSP430 LaunchPad Kit",
+      "TEXMSP--856138",
+      217,
+      "2026-05-20",
+      226,
+      "2026-06-10",
+      21
+     ],
+     [
+      "24-port Gigabit Switch",
+      "TP-TL-S-794779",
+      225,
+      "2026-06-12",
+      238,
+      "2026-07-03",
+      21
+     ],
+     [
+      "Triple Output Power Supply",
+      "KEI2231-894055",
+      156,
+      "2026-01-12",
+      167,
+      "2026-02-02",
+      21
+     ],
+     [
+      "24-port Gigabit Switch",
+      "TP-TL-S-794779",
+      215,
+      "2026-05-28",
+      231,
+      "2026-06-18",
+      21
+     ],
+     [
+      "Digital Storage Oscilloscope",
+      "TEKTBS1-989649",
+      268,
+      "2026-09-26",
+      279,
+      "2026-10-17",
+      21
+     ],
+     [
+      "Desktop PC",
+      "LENTHIN-130192",
+      36,
+      "2025-03-16",
+      45,
+      "2025-04-06",
+      21
+     ],
+     [
+      "Triple Output Power Supply",
+      "KEI2231-894055",
+      108,
+      "2025-09-17",
+      119,
+      "2025-10-09",
+      22
+     ],
+     [
+      "24-port Gigabit Switch",
+      "TP-TL-S-794779",
+      246,
+      "2026-08-01",
+      256,
+      "2026-08-23",
+      22
+     ],
+     [
+      "Desktop PC",
+      "LENTHIN-130192",
+      83,
+      "2025-07-05",
+      96,
+      "2025-07-27",
+      22
+     ],
+     [
+      "24-port Gigabit Switch",
+      "TP-TL-S-794779",
+      204,
+      "2026-04-23",
+      215,
+      "2026-05-15",
+      22
+     ],
+     [
+      "24-port Gigabit Switch",
+      "TP-TL-S-794779",
+      250,
+      "2026-08-12",
+      259,
+      "2026-09-03",
+      22
+     ],
+     [
+      "MSP430 LaunchPad Kit",
+      "TEXMSP--981295",
+      61,
+      "2025-05-25",
+      74,
+      "2025-06-17",
+      23
+     ],
+     [
+      "Triple Output Power Supply",
+      "KEI2231-894055",
+      119,
+      "2025-10-25",
+      142,
+      "2025-11-18",
+      24
+     ],
+     [
+      "MSP430 LaunchPad Kit",
+      "TEXMSP--856138",
+      217,
+      "2026-05-23",
+      230,
+      "2026-06-17",
+      25
+     ],
+     [
+      "Desktop PC",
+      "LENTHIN-147434",
+      205,
+      "2026-04-23",
+      219,
+      "2026-05-18",
+      25
+     ],
+     [
+      "Desktop PC",
+      "LENTHIN-130192",
+      59,
+      "2025-05-24",
+      75,
+      "2025-06-18",
+      25
+     ],
+     [
+      "Desktop PC",
+      "HPPROD-691793",
+      209,
+      "2026-05-08",
+      223,
+      "2026-06-03",
+      26
+     ],
+     [
+      "24-port Gigabit Switch",
+      "TP-TL-S-794779",
+      231,
+      "2026-06-20",
+      243,
+      "2026-07-16",
+      26
+     ],
+     [
+      "Desktop PC",
+      "LENTHIN-130192",
+      59,
+      "2025-06-06",
+      83,
+      "2025-07-02",
+      26
+     ],
+     [
+      "24-port Gigabit Switch",
+      "TP-TL-S-794779",
+      234,
+      "2026-06-29",
+      246,
+      "2026-07-25",
+      26
+     ],
+     [
+      "24-port Gigabit Switch",
+      "TP-TL-S-794779",
+      238,
+      "2026-07-08",
+      250,
+      "2026-08-04",
+      27
+     ],
+     [
+      "24-port Gigabit Switch",
+      "TP-TL-S-794779",
+      254,
+      "2026-08-19",
+      265,
+      "2026-09-15",
+      27
+     ],
+     [
+      "24-port Gigabit Switch",
+      "TP-TL-S-794779",
+      215,
+      "2026-05-28",
+      234,
+      "2026-06-25",
+      28
+     ],
+     [
+      "Desktop PC",
+      "DELOPTI-424973",
+      109,
+      "2025-09-11",
+      120,
+      "2025-10-09",
+      28
+     ],
+     [
+      "24-port Gigabit Switch",
+      "TP-TL-S-794779",
+      256,
+      "2026-08-29",
+      272,
+      "2026-09-26",
+      28
+     ],
+     [
+      "24-port Gigabit Switch",
+      "TP-TL-S-794779",
+      259,
+      "2026-09-09",
+      276,
+      "2026-10-07",
+      28
+     ],
+     [
+      "MSP430 LaunchPad Kit",
+      "TEXMSP--856138",
+      217,
+      "2026-05-20",
+      230,
+      "2026-06-17",
+      28
+     ],
+     [
+      "24-port Gigabit Switch",
+      "TP-TL-S-794779",
+      199,
+      "2026-04-16",
+      215,
+      "2026-05-15",
+      29
+     ],
+     [
+      "Desktop PC",
+      "LENTHIN-130192",
+      75,
+      "2025-06-28",
+      96,
+      "2025-07-27",
+      29
+     ],
+     [
+      "24-port Gigabit Switch",
+      "TP-TL-S-794779",
+      210,
+      "2026-05-10",
+      225,
+      "2026-06-08",
+      29
+     ],
+     [
+      "MSP430 LaunchPad Kit",
+      "TEXMSP--856138",
+      211,
+      "2026-05-12",
+      226,
+      "2026-06-10",
+      29
+     ],
+     [
+      "Triple Output Power Supply",
+      "KEI2231-894055",
+      156,
+      "2026-01-15",
+      170,
+      "2026-02-13",
+      29
+     ],
+     [
+      "Triple Output Power Supply",
+      "KEI2231-887856",
+      257,
+      "2026-08-27",
+      271,
+      "2026-09-26",
+      30
+     ],
+     [
+      "MSP430 LaunchPad Kit",
+      "TEXMSP--874952",
+      277,
+      "2026-10-18",
+      289,
+      "2026-11-17",
+      30
+     ]
+    ]
+   }
+  },
+  {
+   "id": 14,
+   "title": "Audit trail: who reported, assigned and closed each failure",
+   "topic": "trigger-maintained table, conditional aggregation",
+   "sql": "SELECT a.failure_id,\n       MAX(CASE WHEN a.action = 'reported' THEN u.name END) AS reported_by,\n       MAX(CASE WHEN a.action = 'assigned' THEN u.name END) AS assigned_by,\n       MAX(CASE WHEN a.action = 'closed'   THEN u.name END) AS closed_by,\n       MIN(a.performed_at) AS opened_at,\n       MAX(CASE WHEN a.action = 'closed' THEN a.performed_at END) AS closed_at\n  FROM Failure_Audit a\n  LEFT JOIN Users u ON u.user_id = a.performed_by\n GROUP BY a.failure_id\n ORDER BY a.failure_id DESC\n LIMIT 25",
+   "result": {
+    "columns": [
+     "failure_id",
+     "reported_by",
+     "assigned_by",
+     "closed_by",
+     "opened_at",
+     "closed_at"
+    ],
+    "rows": [
+     [
+      309,
+      "Meera Verma",
+      null,
+      null,
+      "2026-12-03 15:41:00",
+      null
+     ],
+     [
+      308,
+      "Hemant Gowda",
+      null,
+      null,
+      "2026-12-03 13:52:00",
+      null
+     ],
+     [
+      307,
+      "Sahana Rao",
+      "Siddharth Murthy",
+      null,
+      "2026-12-02 17:00:00",
+      null
+     ],
+     [
+      306,
+      "Sneha Desai",
+      "Siddharth Murthy",
+      null,
+      "2026-12-02 11:14:00",
+      null
+     ],
+     [
+      305,
+      "Bhavana Prasad",
+      "Siddharth Murthy",
+      null,
+      "2026-12-02 09:08:00",
+      null
+     ],
+     [
+      304,
+      "Keerthi Naik",
+      "Deepak Kamath",
+      null,
+      "2026-12-01 09:34:00",
+      null
+     ],
+     [
+      303,
+      "Neha Verma",
+      null,
+      null,
+      "2026-11-30 16:56:00",
+      null
+     ],
+     [
+      302,
+      "Arjun Sharma",
+      "Vidya Verma",
+      null,
+      "2026-11-29 17:17:00",
+      null
+     ],
+     [
+      301,
+      "Anjali Acharya",
+      "Sowmya Kulkarni",
+      null,
+      "2026-11-29 14:18:00",
+      null
+     ],
+     [
+      300,
+      "Neha Shetty",
+      "Gautam Prasad",
+      null,
+      "2026-11-29 14:14:00",
+      null
+     ],
+     [
+      299,
+      "Rekha Iyer",
+      "Vidya Verma",
+      null,
+      "2026-11-29 13:35:00",
+      null
+     ],
+     [
+      298,
+      "Nandini Rao",
+      "Chaitra Pillai",
+      null,
+      "2026-11-29 12:53:00",
+      null
+     ],
+     [
+      297,
+      "Ishita Rao",
+      null,
+      null,
+      "2026-11-28 16:06:00",
+      null
+     ],
+     [
+      296,
+      "Keerthi Naik",
+      "Deepak Kamath",
+      null,
+      "2026-11-28 14:57:00",
+      null
+     ],
+     [
+      295,
+      "Meera Verma",
+      "Priya Naik",
+      null,
+      "2026-11-28 10:38:00",
+      null
+     ],
+     [
+      294,
+      "Siddharth Kulkarni",
+      "Sneha Gowda",
+      null,
+      "2026-11-28 10:16:00",
+      null
+     ],
+     [
+      293,
+      "Siddharth Kulkarni",
+      "Deepak Kamath",
+      null,
+      "2026-11-27 17:24:00",
+      null
+     ],
+     [
+      292,
+      "Naveen Joshi",
+      null,
+      null,
+      "2026-11-26 16:44:00",
+      null
+     ],
+     [
+      291,
+      "Yash Kulkarni",
+      "Deepak Kamath",
+      null,
+      "2026-11-25 14:41:00",
+      null
+     ],
+     [
+      290,
+      "Rekha Iyer",
+      "Siddharth Murthy",
+      null,
+      "2026-11-22 13:43:00",
+      null
+     ],
+     [
+      289,
+      "Hemant Gowda",
+      "Gautam Prasad",
+      "Gautam Prasad",
+      "2026-11-17 12:27:00",
+      "2026-11-25 16:04:00"
+     ],
+     [
+      288,
+      "Kavya Naik",
+      "Sneha Gowda",
+      null,
+      "2026-11-17 10:13:00",
+      null
+     ],
+     [
+      287,
+      "Neha Prasad",
+      "Gautam Prasad",
+      null,
+      "2026-11-14 15:16:00",
+      null
+     ],
+     [
+      286,
+      "Harini Pillai",
+      "Gautam Prasad",
+      null,
+      "2026-11-12 17:29:00",
+      null
+     ],
+     [
+      285,
+      "Kavya Naik",
+      "Sneha Gowda",
+      null,
+      "2026-11-11 16:27:00",
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "id": 15,
+   "title": "Labs ranked by repair spend in the last 12 months",
+   "topic": "window function RANK()",
+   "sql": "SELECT lab_name, SUM(total_cost) AS spend,\n       RANK() OVER (ORDER BY SUM(total_cost) DESC) AS spend_rank\n  FROM v_repair_details\n WHERE start_date >= CURDATE() - INTERVAL 12 MONTH\n GROUP BY lab_name",
+   "result": {
+    "columns": [
+     "lab_name",
+     "spend",
+     "spend_rank"
+    ],
+    "rows": [
+     [
+      "Computer Networks Lab",
+      69100,
+      1
+     ],
+     [
+      "Database Systems Lab",
+      60820,
+      2
+     ],
+     [
+      "Programming Lab",
+      35500,
+      3
+     ],
+     [
+      "Microcontroller & Embedded Lab",
+      31650,
+      4
+     ],
+     [
+      "Digital Electronics Lab",
+      15590,
+      5
+     ],
+     [
+      "Metrology & Measurements Lab",
+      15570,
+      6
+     ],
+     [
+      "Power Electronics Lab",
+      6570,
+      7
+     ],
+     [
+      "Analog & Communication Lab",
+      2080,
+      8
+     ]
+    ]
+   }
+  },
+  {
+   "id": 16,
+   "title": "Lab health report (stored procedure with cursor)",
+   "topic": "stored procedure, cursor, temporary table",
+   "sql": "CALL sp_lab_health_report()",
+   "note": "not executed here (procedure creates a temporary table); output taken from view v_lab_health"
+  },
+  {
+   "id": 17,
+   "title": "Full repair history of equipment #1 (stored procedure)",
+   "topic": "stored procedure with parameter",
+   "sql": "CALL sp_equipment_history(1)",
+   "result": {
+    "columns": [
+     "failure_id",
+     "reported_date",
+     "failure_type",
+     "severity",
+     "report_status",
+     "repair_id",
+     "technician",
+     "start_date",
+     "completion_date",
+     "downtime_days",
+     "repair_outcome",
+     "repair_cost",
+     "parts_cost"
+    ],
+    "rows": [
+     [
+      280,
+      "2026-10-17",
+      "network",
+      "high",
+      "closed",
+      300,
+      "Tejas Nair",
+      "2026-10-18",
+      "2026-10-25",
+      7,
+      "repaired",
+      0,
+      0
+     ],
+     [
+      201,
+      "2026-04-15",
+      "software",
+      "medium",
+      "closed",
+      219,
+      "Tejas Nair",
+      "2026-04-16",
+      "2026-04-19",
+      3,
+      "repaired",
+      0,
+      0
+     ],
+     [
+      163,
+      "2026-01-26",
+      "network",
+      "medium",
+      "closed",
+      178,
+      "Tejas Nair",
+      "2026-01-26",
+      "2026-02-07",
+      12,
+      "replaced",
+      0,
+      360
+     ],
+     [
+      135,
+      "2025-11-01",
+      "power_supply",
+      "high",
+      "closed",
+      147,
+      "Hemant Naik",
+      "2025-11-02",
+      "2025-11-08",
+      6,
+      "replaced",
+      0,
+      2630
+     ]
+    ]
+   }
+  },
+  {
+   "id": 18,
+   "title": "Models with more failures per unit than the fleet average",
+   "topic": "nested aggregate subquery",
+   "sql": "SELECT manufacturer, model_number, units, failures, failures_per_unit, mttr_days\n  FROM v_model_reliability\n WHERE failures_per_unit > (SELECT SUM(failures) / SUM(units) FROM v_model_reliability)\n ORDER BY failures_per_unit DESC",
+   "result": {
+    "columns": [
+     "manufacturer",
+     "model_number",
+     "units",
+     "failures",
+     "failures_per_unit",
+     "mttr_days"
+    ],
+    "rows": [
+     [
+      "TP-Link",
+      "TL-SG1024",
+      1,
+      26,
+      26,
+      3.4
+     ],
+     [
+      "Keithley",
+      "2231A-30-3",
+      7,
+      26,
+      3.71,
+      6
+     ],
+     [
+      "Texas Instruments",
+      "MSP-EXP430G2",
+      9,
+      29,
+      3.22,
+      2
+     ],
+     [
+      "ESA",
+      "MCB51",
+      1,
+      3,
+      3,
+      2
+     ],
+     [
+      "Rigol",
+      "DS1054Z",
+      1,
+      3,
+      3,
+      5
+     ],
+     [
+      "Lenovo",
+      "ThinkCentre M70q",
+      30,
+      77,
+      2.57,
+      5.7
+     ],
+     [
+      "HP",
+      "LaserJet M404dn",
+      2,
+      5,
+      2.5,
+      2
+     ],
+     [
+      "Dell",
+      "OptiPlex 7010",
+      5,
+      12,
+      2.4,
+      4.4
+     ],
+     [
+      "Epson",
+      "EB-X51",
+      5,
+      11,
+      2.2,
+      6.8
+     ]
+    ]
+   }
+  },
+  {
+   "id": 19,
+   "title": "Most active reporters per role (and lab users who never filed a report)",
+   "topic": "LEFT JOIN with IS NULL, window function ROW_NUMBER",
+   "sql": "SELECT * FROM (\n    SELECT u.name, u.role, u.department, COUNT(f.failure_id) AS reports,\n           ROW_NUMBER() OVER (PARTITION BY u.role ORDER BY COUNT(f.failure_id) DESC, u.name) AS rank_in_role\n      FROM Users u\n      LEFT JOIN Failure_Reports f ON f.reported_by = u.user_id\n     WHERE u.role IN ('student','faculty','lab_assistant')\n     GROUP BY u.user_id, u.name, u.role, u.department\n) ranked\n WHERE rank_in_role <= 3 OR reports = 0\n ORDER BY role, reports DESC",
+   "result": {
+    "columns": [
+     "name",
+     "role",
+     "department",
+     "reports",
+     "rank_in_role"
+    ],
+    "rows": [
+     [
+      "Kavya Naik",
+      "student",
+      "Information Science",
+      18,
+      1
+     ],
+     [
+      "Keerthi Naik",
+      "student",
+      "Information Science",
+      16,
+      2
+     ],
+     [
+      "Varun Pillai",
+      "student",
+      "Electrical & Electronics",
+      15,
+      3
+     ],
+     [
+      "Rohan Reddy",
+      "student",
+      "Mechanical",
+      0,
+      29
+     ],
+     [
+      "Swati Kamath",
+      "student",
+      "Mechanical",
+      0,
+      30
+     ],
+     [
+      "Yash Kulkarni",
+      "faculty",
+      "Information Science",
+      12,
+      1
+     ],
+     [
+      "Neha Kamath",
+      "faculty",
+      "Information Science",
+      9,
+      2
+     ],
+     [
+      "Rekha Iyer",
+      "faculty",
+      "Electronics & Communication",
+      9,
+      3
+     ],
+     [
+      "Bhavana Acharya",
+      "faculty",
+      "Mechanical",
+      0,
+      10
+     ],
+     [
+      "Rekha Naik",
+      "lab_assistant",
+      "Information Science",
+      15,
+      1
+     ],
+     [
+      "Neha Murthy",
+      "lab_assistant",
+      "Information Science",
+      13,
+      2
+     ],
+     [
+      "Naveen Joshi",
+      "lab_assistant",
+      "Electrical & Electronics",
+      9,
+      3
+     ],
+     [
+      "Mohan Naik",
+      "lab_assistant",
+      "Mechanical",
+      0,
+      9
+     ],
+     [
+      "Sowmya Kamath",
+      "lab_assistant",
+      "Mechanical",
+      0,
+      10
+     ]
+    ]
+   }
+  },
+  {
+   "id": 20,
+   "title": "Full-text search over failure descriptions",
+   "topic": "FULLTEXT index, MATCH ... AGAINST",
+   "sql": "SELECT failure_id, reported_date, description,\n       ROUND(MATCH(description) AGAINST ('overheating fan noise' IN NATURAL LANGUAGE MODE), 3) AS relevance\n  FROM Failure_Reports\n WHERE MATCH(description) AGAINST ('overheating fan noise' IN NATURAL LANGUAGE MODE)\n ORDER BY relevance DESC\n LIMIT 10",
+   "result": {
+    "columns": [
+     "failure_id",
+     "reported_date",
+     "description",
+     "relevance"
+    ],
+    "rows": [
+     [
+      10,
+      "2024-12-22",
+      "CPU fan making grinding noise and system overheating, shuts down after 20 minutes.",
+      3.386
+     ],
+     [
+      29,
+      "2025-02-12",
+      "CPU fan making grinding noise and system overheating, shuts down after 20 minutes.",
+      3.386
+     ],
+     [
+      33,
+      "2025-03-01",
+      "CPU fan making grinding noise and system overheating, shuts down after 20 minutes.",
+      3.386
+     ],
+     [
+      72,
+      "2025-06-06",
+      "CPU fan making grinding noise and system overheating, shuts down after 20 minutes.",
+      3.386
+     ],
+     [
+      75,
+      "2025-06-18",
+      "CPU fan making grinding noise and system overheating, shuts down after 20 minutes.",
+      3.386
+     ],
+     [
+      99,
+      "2025-08-02",
+      "CPU fan making grinding noise and system overheating, shuts down after 20 minutes.",
+      3.386
+     ],
+     [
+      154,
+      "2025-12-26",
+      "CPU fan making grinding noise and system overheating, shuts down after 20 minutes.",
+      3.386
+     ],
+     [
+      168,
+      "2026-02-07",
+      "CPU fan making grinding noise and system overheating, shuts down after 20 minutes.",
+      3.386
+     ],
+     [
+      176,
+      "2026-02-23",
+      "CPU fan making grinding noise and system overheating, shuts down after 20 minutes.",
+      3.386
+     ],
+     [
+      195,
+      "2026-04-01",
+      "CPU fan making grinding noise and system overheating, shuts down after 20 minutes.",
+      3.386
+     ]
+    ]
+   }
+  }
+ ],
+ "extra": {
+  "role_counts": {
+   "columns": [
+    "role",
+    "COUNT(*)"
+   ],
+   "rows": [
+    [
+     "admin",
+     1
+    ],
+    [
+     "incharge",
+     8
+    ],
+    [
+     "technician",
+     8
+    ],
+    [
+     "faculty",
+     10
+    ],
+    [
+     "lab_assistant",
+     10
+    ],
+    [
+     "student",
+     30
+    ]
+   ]
+  },
+  "status_counts": {
+   "columns": [
+    "equipment_status",
+    "COUNT(*)"
+   ],
+   "rows": [
+    [
+     "working",
+     115
+    ],
+    [
+     "under_repair",
+     19
+    ],
+    [
+     "out_of_service",
+     13
+    ],
+    [
+     "retired",
+     3
+    ]
+   ]
+  },
+  "report_status_counts": {
+   "columns": [
+    "report_status",
+    "COUNT(*)"
+   ],
+   "rows": [
+    [
+     "reported",
+     5
+    ],
+    [
+     "assigned",
+     9
+    ],
+    [
+     "in_progress",
+     10
+    ],
+    [
+     "resolved",
+     1
+    ],
+    [
+     "closed",
+     284
+    ]
+   ]
+  },
+  "audit_action_counts": {
+   "columns": [
+    "action",
+    "COUNT(*)"
+   ],
+   "rows": [
+    [
+     "reported",
+     309
+    ],
+    [
+     "assigned",
+     326
+    ],
+    [
+     "status_changed",
+     602
+    ],
+    [
+     "repair_completed",
+     307
+    ],
+    [
+     "closed",
+     284
+    ]
+   ]
+  },
+  "tech_type_counts": {
+   "columns": [
+    "technician_type",
+    "COUNT(*)"
+   ],
+   "rows": [
+    [
+     "internal",
+     6
+    ],
+    [
+     "external",
+     7
+    ]
+   ]
+  },
+  "labs": {
+   "columns": [
+    "lab_id",
+    "lab_name",
+    "department",
+    "building",
+    "room_number",
+    "incharge_id"
+   ],
+   "rows": [
+    [
+     1,
+     "Computer Networks Lab",
+     "Information Science",
+     "ISE Block",
+     "301",
+     2
+    ],
+    [
+     2,
+     "Database Systems Lab",
+     "Information Science",
+     "ISE Block",
+     "302",
+     3
+    ],
+    [
+     3,
+     "Programming Lab",
+     "Computer Science",
+     "CSE Block",
+     "105",
+     4
+    ],
+    [
+     4,
+     "Digital Electronics Lab",
+     "Electronics & Communication",
+     "ECE Block",
+     "210",
+     5
+    ],
+    [
+     5,
+     "Analog & Communication Lab",
+     "Electronics & Communication",
+     "ECE Block",
+     "211",
+     6
+    ],
+    [
+     6,
+     "Microcontroller & Embedded Lab",
+     "Electrical & Electronics",
+     "EEE Block",
+     "118",
+     7
+    ],
+    [
+     7,
+     "Power Electronics Lab",
+     "Electrical & Electronics",
+     "EEE Block",
+     "120",
+     8
+    ],
+    [
+     8,
+     "Metrology & Measurements Lab",
+     "Mechanical",
+     "Mechanical Block",
+     "014",
+     9
+    ]
+   ]
+  },
+  "sample_equipment": {
+   "columns": [
+    "equipment_id",
+    "lab_id",
+    "equipment_name",
+    "category",
+    "manufacturer",
+    "model_number",
+    "serial_number",
+    "purchase_date",
+    "warranty_expiry",
+    "equipment_status"
+   ],
+   "rows": [
+    [
+     1,
+     1,
+     "Desktop PC",
+     "Desktop Computer",
+     "Lenovo",
+     "ThinkCentre M70q",
+     "LENTHIN-146828",
+     "2024-02-20",
+     "2029-02-20",
+     "working"
+    ],
+    [
+     2,
+     1,
+     "Desktop PC",
+     "Desktop Computer",
+     "Lenovo",
+     "ThinkCentre M70q",
+     "LENTHIN-796864",
+     "2023-03-01",
+     "2026-03-01",
+     "out_of_service"
+    ],
+    [
+     3,
+     1,
+     "Desktop PC",
+     "Desktop Computer",
+     "Lenovo",
+     "ThinkCentre M70q",
+     "LENTHIN-672316",
+     "2025-12-24",
+     "2027-12-24",
+     "working"
+    ],
+    [
+     4,
+     1,
+     "Desktop PC",
+     "Desktop Computer",
+     "Lenovo",
+     "ThinkCentre M70q",
+     "LENTHIN-826187",
+     "2024-02-20",
+     "2029-02-20",
+     "working"
+    ],
+    [
+     5,
+     1,
+     "Desktop PC",
+     "Desktop Computer",
+     "Lenovo",
+     "ThinkCentre M70q",
+     "LENTHIN-241920",
+     "2024-02-20",
+     "2026-02-20",
+     "working"
+    ],
+    [
+     6,
+     1,
+     "Desktop PC",
+     "Desktop Computer",
+     "Lenovo",
+     "ThinkCentre M70q",
+     "LENTHIN-947244",
+     "2022-09-14",
+     "2025-09-14",
+     "out_of_service"
+    ]
+   ]
+  },
+  "sample_failures": {
+   "columns": [
+    "failure_id",
+    "equipment_id",
+    "reported_by",
+    "reported_date",
+    "failure_type",
+    "LEFT(description,60)",
+    "severity",
+    "report_status"
+   ],
+   "rows": [
+    [
+     1,
+     119,
+     23,
+     "2024-12-06",
+     "electrical",
+     "Output voltage fluctuating and current limit not working.",
+     "high",
+     "closed"
+    ],
+    [
+     2,
+     93,
+     35,
+     "2024-12-08",
+     "electrical",
+     "No output on channel 1, output relay clicking.",
+     "medium",
+     "closed"
+    ],
+    [
+     3,
+     102,
+     31,
+     "2024-12-08",
+     "overheating",
+     "Projector overheating and shutting down, air filter clogged.",
+     "high",
+     "closed"
+    ],
+    [
+     4,
+     113,
+     25,
+     "2024-12-12",
+     "network",
+     "Network card disconnects every few minutes, packet loss to t",
+     "low",
+     "closed"
+    ],
+    [
+     5,
+     85,
+     38,
+     "2024-12-14",
+     "calibration",
+     "Zero error and offset on CH1 even after auto calibration.",
+     "medium",
+     "closed"
+    ],
+    [
+     6,
+     82,
+     37,
+     "2024-12-14",
+     "physical_damage",
+     "Meter dropped, casing cracked and rotary switch loose.",
+     "low",
+     "closed"
+    ]
+   ]
+  },
+  "sample_vendors": {
+   "columns": [
+    "vendor_id",
+    "vendor_name"
+   ],
+   "rows": [
+    [
+     1,
+     "Bengaluru Systems Care"
+    ],
+    [
+     2,
+     "Precision Instruments Service Centre"
+    ],
+    [
+     3,
+     "NetLink Infra Solutions"
+    ],
+    [
+     4,
+     "PowerSafe UPS Services"
+    ],
+    [
+     5,
+     "VisionTech AV Solutions"
+    ]
+   ]
+  },
+  "sample_technicians": {
+   "columns": [
+    "technician_id",
+    "name",
+    "specialization",
+    "technician_type",
+    "vendor_id",
+    "user_id IS NOT NULL"
+   ],
+   "rows": [
+    [
+     1,
+     "Anjali Shetty",
+     "Computer hardware",
+     "internal",
+     null,
+     1
+    ],
+    [
+     2,
+     "Aditya Naik",
+     "Computer hardware",
+     "internal",
+     null,
+     1
+    ],
+    [
+     3,
+     "Deepak Naik",
+     "Networking",
+     "internal",
+     null,
+     1
+    ],
+    [
+     4,
+     "Priya Acharya",
+     "Electronic instrumentation",
+     "internal",
+     null,
+     1
+    ],
+    [
+     5,
+     "Varun Gowda",
+     "Electronic instrumentation",
+     "internal",
+     null,
+     1
+    ],
+    [
+     6,
+     "Mohan Kamath",
+     "Electrical maintenance",
+     "internal",
+     null,
+     1
+    ],
+    [
+     7,
+     "Tejas Nair",
+     "Bengaluru field engineer",
+     "external",
+     1,
+     1
+    ],
+    [
+     8,
+     "Hemant Naik",
+     "Bengaluru field engineer",
+     "external",
+     1,
+     0
+    ]
+   ]
+  },
+  "sample_repairs": {
+   "columns": [
+    "repair_id",
+    "failure_id",
+    "technician_id",
+    "start_date",
+    "completion_date",
+    "LEFT(action_taken,50)",
+    "repair_cost",
+    "repair_outcome"
+   ],
+   "rows": [
+    [
+     1,
+     1,
+     5,
+     "2024-12-07",
+     "2024-12-08",
+     "Opened the unit and inspected the dc power supply.",
+     0,
+     "repaired"
+    ],
+    [
+     2,
+     2,
+     10,
+     "2024-12-08",
+     "2024-12-12",
+     "The relay has failed and spares are no longer avai",
+     0,
+     "not_repairable"
+    ],
+    [
+     3,
+     3,
+     1,
+     "2024-12-09",
+     "2024-12-11",
+     "Diagnosed overheating; traced it to the projector.",
+     0,
+     "repaired"
+    ],
+    [
+     4,
+     4,
+     7,
+     "2024-12-13",
+     "2024-12-24",
+     "Confirmed no connectivity caused by a failed netwo",
+     4000,
+     "replaced"
+    ],
+    [
+     5,
+     5,
+     9,
+     "2024-12-15",
+     "2024-12-24",
+     "Confirmed inaccurate reading caused by a failed os",
+     1500,
+     "replaced"
+    ],
+    [
+     6,
+     6,
+     4,
+     "2024-12-16",
+     "2024-12-18",
+     "Opened the unit and inspected the mechanical part.",
+     400,
+     "repaired"
+    ]
+   ]
+  },
+  "sample_parts": {
+   "columns": [
+    "part_id",
+    "part_name",
+    "part_number",
+    "unit_cost"
+   ],
+   "rows": [
+    [
+     1,
+     "450W SMPS power supply",
+     "LT-PSU-450",
+     2450
+    ],
+    [
+     2,
+     "Mains power cord 1.5 m",
+     "LT-PWR-CORD",
+     180
+    ],
+    [
+     3,
+     "HDMI/VGA display cable",
+     "LT-HDMI-CBL",
+     320
+    ],
+    [
+     4,
+     "24-inch LED monitor (replacement)",
+     "LT-MON-24",
+     8900
+    ],
+    [
+     5,
+     "256 GB SATA SSD",
+     "LT-SSD-256",
+     2100
+    ],
+    [
+     6,
+     "1 TB SATA hard disk",
+     "LT-HDD-1T",
+     3600
+    ],
+    [
+     7,
+     "8 GB DDR4 RAM module",
+     "LT-RAM-8G",
+     1850
+    ],
+    [
+     8,
+     "CPU / chassis cooling fan",
+     "LT-FAN-CPU",
+     450
+    ]
+   ]
+  },
+  "sample_repair_parts": {
+   "columns": [
+    "repair_id",
+    "part_id",
+    "quantity_used"
+   ],
+   "rows": [
+    [
+     1,
+     20,
+     1
+    ],
+    [
+     4,
+     12,
+     1
+    ],
+    [
+     4,
+     13,
+     2
+    ],
+    [
+     5,
+     14,
+     1
+    ],
+    [
+     6,
+     24,
+     1
+    ],
+    [
+     7,
+     12,
+     1
+    ]
+   ]
+  },
+  "sample_audit": {
+   "columns": [
+    "audit_id",
+    "failure_id",
+    "action",
+    "old_value",
+    "new_value",
+    "performed_by",
+    "performed_at",
+    "remarks"
+   ],
+   "rows": [
+    [
+     1,
+     1,
+     "reported",
+     null,
+     "reported",
+     23,
+     "2024-12-06 13:23:00",
+     "Severity: high, type: electrical"
+    ],
+    [
+     2,
+     1,
+     "assigned",
+     "reported",
+     "assigned",
+     7,
+     "2024-12-07 09:31:00",
+     "Assigned to Varun Gowda (internal), repair #1"
+    ],
+    [
+     3,
+     1,
+     "status_changed",
+     "assigned",
+     "in_progress",
+     64,
+     "2024-12-07 14:42:00",
+     "Work started on repair #1"
+    ],
+    [
+     4,
+     2,
+     "reported",
+     null,
+     "reported",
+     35,
+     "2024-12-08 12:31:00",
+     "Severity: medium, type: electrical"
+    ],
+    [
+     5,
+     1,
+     "repair_completed",
+     "pending",
+     "repaired",
+     64,
+     "2024-12-08 15:03:00",
+     "Repair #1 finished in 1 day(s)"
+    ],
+    [
+     6,
+     1,
+     "status_changed",
+     "in_progress",
+     "resolved",
+     64,
+     "2024-12-08 15:03:00",
+     "Outcome of repair #1: repaired"
+    ]
+   ]
+  },
+  "sample_users": {
+   "columns": [
+    "user_id",
+    "name",
+    "department",
+    "role"
+   ],
+   "rows": [
+    [
+     1,
+     "Lab Administrator",
+     "Administration",
+     "admin"
+    ],
+    [
+     2,
+     "Sneha Gowda",
+     "Information Science",
+     "incharge"
+    ],
+    [
+     3,
+     "Deepak Kamath",
+     "Information Science",
+     "incharge"
+    ],
+    [
+     4,
+     "Sowmya Kulkarni",
+     "Computer Science",
+     "incharge"
+    ],
+    [
+     5,
+     "Siddharth Murthy",
+     "Electronics & Communication",
+     "incharge"
+    ],
+    [
+     6,
+     "Vidya Verma",
+     "Electronics & Communication",
+     "incharge"
+    ]
+   ]
+  },
+  "distinct_categories": {
+   "columns": [
+    "COUNT(DISTINCT category)",
+    "COUNT(DISTINCT CONCAT(manufacturer,'|',model_number))"
+   ],
+   "rows": [
+    [
+     14,
+     24
+    ]
+   ]
+  },
+  "failure_example": {
+   "columns": [
+    "failure_id",
+    "equipment_id",
+    "equipment_name",
+    "model_number",
+    "serial_number",
+    "lab_name",
+    "building",
+    "room_number",
+    "reported_date",
+    "failure_type",
+    "severity",
+    "description",
+    "name",
+    "role"
+   ],
+   "rows": [
+    [
+     1,
+     119,
+     "Dual DC Power Supply",
+     "LD3205",
+     "APLLD32-667051",
+     "Microcontroller & Embedded Lab",
+     "EEE Block",
+     "118",
+     "2024-12-06",
+     "electrical",
+     "high",
+     "Output voltage fluctuating and current limit not working.",
+     "Naveen Joshi",
+     "lab_assistant"
+    ]
+   ]
+  },
+  "checks": {
+   "columns": [
+    "TABLE_NAME",
+    "CONSTRAINT_NAME",
+    "CHECK_CLAUSE"
+   ],
+   "rows": [
+    [
+     "equipment",
+     "ck_equipment_warranty",
+     "((`warranty_expiry` is null) or (`warranty_expiry` >= `purchase_date`))"
+    ],
+    [
+     "failure_reports",
+     "ck_failures_desc",
+     "(char_length(`description`) >= 10)"
+    ],
+    [
+     "repair_parts",
+     "ck_repair_parts_q",
+     "(`quantity_used` > 0)"
+    ],
+    [
+     "repairs",
+     "ck_repairs_cost",
+     "(`repair_cost` >= 0)"
+    ],
+    [
+     "repairs",
+     "ck_repairs_dates",
+     "((`completion_date` is null) or (`completion_date` >= `start_date`))"
+    ],
+    [
+     "repairs",
+     "ck_repairs_outcome",
+     "(((`completion_date` is null) and (`repair_outcome` = _utf8mb4\\'pending\\')) or ((`completion_date` is not null) and (`repair_outcome` <> _utf8mb4\\'pending\\')))"
+    ],
+    [
+     "spare_parts",
+     "ck_parts_cost",
+     "(`unit_cost` >= 0)"
+    ],
+    [
+     "technicians",
+     "ck_technicians_vendor",
+     "(((`technician_type` = _utf8mb4\\'internal\\') and (`vendor_id` is null)) or ((`technician_type` = _utf8mb4\\'external\\') and (`vendor_id` is not null)))"
+    ],
+    [
+     "users",
+     "ck_users_email",
+     "(`email` like _utf8mb4\\'%_@_%._%\\')"
+    ],
+    [
+     "vendors",
+     "ck_vendors_phone",
+     "regexp_like(`contact_number`,_utf8mb4\\'^[+0-9 -]{7,20}$\\')"
+    ]
+   ]
+  },
+  "fks": {
+   "columns": [
+    "TABLE_NAME",
+    "CONSTRAINT_NAME",
+    "COLUMN_NAME",
+    "REFERENCED_TABLE_NAME",
+    "REFERENCED_COLUMN_NAME",
+    "UPDATE_RULE",
+    "DELETE_RULE"
+   ],
+   "rows": [
+    [
+     "equipment",
+     "fk_equipment_lab",
+     "lab_id",
+     "laboratories",
+     "lab_id",
+     "CASCADE",
+     "RESTRICT"
+    ],
+    [
+     "failure_audit",
+     "fk_audit_failure",
+     "failure_id",
+     "failure_reports",
+     "failure_id",
+     "CASCADE",
+     "CASCADE"
+    ],
+    [
+     "failure_audit",
+     "fk_audit_user",
+     "performed_by",
+     "users",
+     "user_id",
+     "CASCADE",
+     "SET NULL"
+    ],
+    [
+     "failure_reports",
+     "fk_failures_equipment",
+     "equipment_id",
+     "equipment",
+     "equipment_id",
+     "CASCADE",
+     "RESTRICT"
+    ],
+    [
+     "failure_reports",
+     "fk_failures_reporter",
+     "reported_by",
+     "users",
+     "user_id",
+     "CASCADE",
+     "RESTRICT"
+    ],
+    [
+     "laboratories",
+     "fk_labs_incharge",
+     "incharge_id",
+     "users",
+     "user_id",
+     "CASCADE",
+     "SET NULL"
+    ],
+    [
+     "repair_parts",
+     "fk_rp_part",
+     "part_id",
+     "spare_parts",
+     "part_id",
+     "CASCADE",
+     "RESTRICT"
+    ],
+    [
+     "repair_parts",
+     "fk_rp_repair",
+     "repair_id",
+     "repairs",
+     "repair_id",
+     "CASCADE",
+     "CASCADE"
+    ],
+    [
+     "repairs",
+     "fk_repairs_failure",
+     "failure_id",
+     "failure_reports",
+     "failure_id",
+     "CASCADE",
+     "CASCADE"
+    ],
+    [
+     "repairs",
+     "fk_repairs_tech",
+     "technician_id",
+     "technicians",
+     "technician_id",
+     "CASCADE",
+     "RESTRICT"
+    ],
+    [
+     "technicians",
+     "fk_technicians_user",
+     "user_id",
+     "users",
+     "user_id",
+     "CASCADE",
+     "SET NULL"
+    ],
+    [
+     "technicians",
+     "fk_technicians_vendor",
+     "vendor_id",
+     "vendors",
+     "vendor_id",
+     "NO ACTION",
+     "NO ACTION"
+    ]
+   ]
+  },
+  "index_count": {
+   "columns": [
+    "COUNT(*)"
+   ],
+   "rows": [
+    [
+     39
+    ]
+   ]
+  },
+  "routines": {
+   "columns": [
+    "ROUTINE_TYPE",
+    "COUNT(*)"
+   ],
+   "rows": [
+    [
+     "FUNCTION",
+     4
+    ],
+    [
+     "PROCEDURE",
+     9
+    ]
+   ]
+  },
+  "triggers": {
+   "columns": [
+    "COUNT(*)"
+   ],
+   "rows": [
+    [
+     0
+    ]
+   ]
+  },
+  "views": {
+   "columns": [
+    "COUNT(*)"
+   ],
+   "rows": [
+    [
+     12
+    ]
+   ]
+  },
+  "grants": {
+   "columns": [
+    "Grants for labtrack_app@127.0.0.1"
+   ],
+   "rows": [
+    [
+     "GRANT USAGE ON *.* TO `labtrack_app`@`127.0.0.1`"
+    ],
+    [
+     "GRANT SELECT, INSERT, UPDATE, DELETE, CREATE TEMPORARY TABLES, EXECUTE ON `labtrack`.* TO `labtrack_app`@`127.0.0.1`"
+    ]
+   ]
+  },
+  "date_range": {
+   "columns": [
+    "MIN(reported_date)",
+    "MAX(reported_date)"
+   ],
+   "rows": [
+    [
+     "2024-12-06",
+     "2026-12-03"
+    ]
+   ]
+  },
+  "lab_health": {
+   "columns": [
+    "lab_name",
+    "total_equipment",
+    "working",
+    "under_repair",
+    "out_of_service",
+    "retired",
+    "health_pct"
+   ],
+   "rows": [
+    [
+     "Database Systems Lab",
+     20,
+     13,
+     4,
+     2,
+     1,
+     68.4
+    ],
+    [
+     "Digital Electronics Lab",
+     21,
+     15,
+     4,
+     2,
+     0,
+     71.4
+    ],
+    [
+     "Microcontroller & Embedded Lab",
+     22,
+     16,
+     3,
+     3,
+     0,
+     72.7
+    ],
+    [
+     "Computer Networks Lab",
+     22,
+     17,
+     3,
+     2,
+     0,
+     77.3
+    ],
+    [
+     "Analog & Communication Lab",
+     18,
+     14,
+     2,
+     2,
+     0,
+     77.8
+    ],
+    [
+     "Programming Lab",
+     21,
+     17,
+     1,
+     2,
+     1,
+     85
+    ],
+    [
+     "Metrology & Measurements Lab",
+     8,
+     7,
+     1,
+     0,
+     0,
+     87.5
+    ],
+    [
+     "Power Electronics Lab",
+     18,
+     16,
+     1,
+     0,
+     1,
+     94.1
+    ]
+   ]
+  },
+  "equipment_fail_counts": {
+   "columns": [
+    "COUNT(*)"
+   ],
+   "rows": [
+    [
+     119
+    ]
+   ]
+  },
+  "chk_reported_audit": {
+   "columns": [
+    "(SELECT COUNT(*) FROM Failure_Reports)",
+    "(SELECT COUNT(*) FROM Failure_Audit WHERE action='reported')"
+   ],
+   "rows": [
+    [
+     309,
+     309
+    ]
+   ]
+  },
+  "chk_assigned_audit": {
+   "columns": [
+    "(SELECT COUNT(*) FROM Repairs)",
+    "(SELECT COUNT(*) FROM Failure_Audit WHERE action='assigned')"
+   ],
+   "rows": [
+    [
+     326,
+     326
+    ]
+   ]
+  },
+  "chk_completed_audit": {
+   "columns": [
+    "(SELECT COUNT(*) FROM Repairs WHERE completion_date IS NOT NULL)",
+    "(SELECT COUNT(*) FROM Failure_Audit WHERE action='repair_completed')"
+   ],
+   "rows": [
+    [
+     307,
+     307
+    ]
+   ]
+  },
+  "chk_closed_audit": {
+   "columns": [
+    "(SELECT COUNT(*) FROM Failure_Reports WHERE report_status='closed')",
+    "(SELECT COUNT(*) FROM Failure_Audit WHERE action='closed')"
+   ],
+   "rows": [
+    [
+     284,
+     284
+    ]
+   ]
+  },
+  "chk_bad_dates": {
+   "columns": [
+    "COUNT(*)"
+   ],
+   "rows": [
+    [
+     0
+    ]
+   ]
+  },
+  "chk_pending_outcome": {
+   "columns": [
+    "COUNT(*)"
+   ],
+   "rows": [
+    [
+     0
+    ]
+   ]
+  },
+  "chk_ext_no_vendor": {
+   "columns": [
+    "COUNT(*)"
+   ],
+   "rows": [
+    [
+     0
+    ]
+   ]
+  },
+  "chk_serials": {
+   "columns": [
+    "COUNT(*)",
+    "COUNT(DISTINCT serial_number)"
+   ],
+   "rows": [
+    [
+     150,
+     150
+    ]
+   ]
+  },
+  "chk_active_repairs": {
+   "columns": [
+    "COUNT(*)"
+   ],
+   "rows": [
+    [
+     0
+    ]
+   ]
+  },
+  "chk_dup_open": {
+   "columns": [
+    "COUNT(*)"
+   ],
+   "rows": [
+    [
+     0
+    ]
+   ]
+  },
+  "chk_join_repairs": {
+   "columns": [
+    "COUNT(*)"
+   ],
+   "rows": [
+    [
+     326
+    ]
+   ]
+  },
+  "chk_join_rp": {
+   "columns": [
+    "COUNT(*)"
+   ],
+   "rows": [
+    [
+     258
+    ]
+   ]
+  },
+  "chk_retired_open": {
+   "columns": [
+    "COUNT(*)"
+   ],
+   "rows": [
+    [
+     0
+    ]
+   ]
+  },
+  "completed_repairs": {
+   "columns": [
+    "COUNT(*)"
+   ],
+   "rows": [
+    [
+     307
+    ]
+   ]
+  },
+  "unf_example": {
+   "columns": [
+    "failure_id",
+    "repairs",
+    "part_lines"
+   ],
+   "rows": [
+    [
+     59,
+     2,
+     3
+    ],
+    [
+     62,
+     2,
+     2
+    ],
+    [
+     75,
+     2,
+     2
+    ],
+    [
+     79,
+     2,
+     4
+    ],
+    [
+     141,
+     2,
+     2
+    ]
+   ]
+  },
+  "unf_example2": {
+   "columns": [
+    "failure_id",
+    "repairs"
+   ],
+   "rows": [
+    [
+     12,
+     2
+    ],
+    [
+     16,
+     2
+    ],
+    [
+     30,
+     2
+    ],
+    [
+     35,
+     2
+    ],
+    [
+     48,
+     2
+    ]
+   ]
+  },
+  "part_lines_per_repair": {
+   "columns": [
+    "failure_id",
+    "repair_id",
+    "COUNT(*)"
+   ],
+   "rows": [
+    [
+     4,
+     4,
+     2
+    ],
+    [
+     8,
+     7,
+     2
+    ],
+    [
+     14,
+     16,
+     2
+    ],
+    [
+     20,
+     22,
+     2
+    ],
+    [
+     24,
+     26,
+     2
+    ]
+   ]
+  },
+  "redund": {
+   "columns": [
+    "(SELECT COUNT(*) FROM Repair_Parts)",
+    "(SELECT COUNT(DISTINCT part_id) FROM Repair_Parts)",
+    "(SELECT COUNT(*) FROM Repairs WHERE technician_id IN (SELECT technician_id FROM Technicians WHERE vendor_id IS NOT NULL))",
+    "(SELECT COUNT(*) FROM Equipment)",
+    "(SELECT COUNT(DISTINCT lab_id) FROM Equipment)",
+    "(SELECT COUNT(*) FROM Failure_Reports)",
+    "(SELECT COUNT(DISTINCT equipment_id) FROM Failure_Reports)",
+    "(SELECT COUNT(DISTINCT reported_by) FROM Failure_Reports)"
+   ],
+   "rows": [
+    [
+     258,
+     41,
+     154,
+     150,
+     8,
+     309,
+     119,
+     45
+    ]
+   ]
+  },
+  "example_audit": {
+   "columns": [
+    "audit_id",
+    "action",
+    "old_value",
+    "new_value",
+    "performed_by",
+    "performed_at",
+    "remarks"
+   ],
+   "rows": [
+    [
+     1,
+     "reported",
+     null,
+     "reported",
+     23,
+     "2024-12-06 13:23:00",
+     "Severity: high, type: electrical"
+    ],
+    [
+     2,
+     "assigned",
+     "reported",
+     "assigned",
+     7,
+     "2024-12-07 09:31:00",
+     "Assigned to Varun Gowda (internal), repair #1"
+    ],
+    [
+     3,
+     "status_changed",
+     "assigned",
+     "in_progress",
+     64,
+     "2024-12-07 14:42:00",
+     "Work started on repair #1"
+    ],
+    [
+     5,
+     "repair_completed",
+     "pending",
+     "repaired",
+     64,
+     "2024-12-08 15:03:00",
+     "Repair #1 finished in 1 day(s)"
+    ],
+    [
+     6,
+     "status_changed",
+     "in_progress",
+     "resolved",
+     64,
+     "2024-12-08 15:03:00",
+     "Outcome of repair #1: repaired"
+    ],
+    [
+     14,
+     "closed",
+     "resolved",
+     "closed",
+     7,
+     "2024-12-11 16:34:00",
+     "Verified working and closed"
+    ]
+   ]
+  },
+  "example_repairs": {
+   "columns": [
+    "repair_id",
+    "technician_id",
+    "start_date",
+    "completion_date",
+    "action_taken",
+    "repair_cost",
+    "repair_outcome",
+    "downtime_days"
+   ],
+   "rows": [
+    [
+     1,
+     5,
+     "2024-12-07",
+     "2024-12-08",
+     "Opened the unit and inspected the dc power supply. Found the fault, fixed it and tested for 30 minutes.",
+     0,
+     "repaired",
+     1
+    ]
+   ]
+  },
+  "example_parts": {
+   "columns": [
+    "repair_id",
+    "part_name",
+    "part_number",
+    "unit_cost",
+    "quantity_used"
+   ],
+   "rows": [
+    [
+     1,
+     "12V relay",
+     "LT-RLY-12V",
+     140,
+     1
+    ]
+   ]
+  },
+  "unf_detail": {
+   "columns": [
+    "failure_id",
+    "reported_date",
+    "failure_type",
+    "severity",
+    "report_status",
+    "description",
+    "equipment_id",
+    "equipment_name",
+    "category",
+    "manufacturer",
+    "model_number",
+    "serial_number",
+    "lab_id",
+    "lab_name",
+    "building",
+    "room_number",
+    "incharge",
+    "user_id",
+    "reporter",
+    "role"
+   ],
+   "rows": [
+    [
+     79,
+     "2025-06-27",
+     "display",
+     "medium",
+     "closed",
+     "Monitor flickering and goes to black screen intermittently during sessions.",
+     49,
+     "Desktop PC",
+     "Desktop Computer",
+     "HP",
+     "ProDesk 400 G9",
+     "HPPROD-471649",
+     3,
+     "Programming Lab",
+     "CSE Block",
+     "105",
+     "Sowmya Kulkarni",
+     19,
+     "Suresh Kamath",
+     "student"
+    ]
+   ]
+  },
+  "unf_repairs": {
+   "columns": [
+    "repair_id",
+    "start_date",
+    "completion_date",
+    "repair_outcome",
+    "repair_cost",
+    "technician_id",
+    "name",
+    "technician_type",
+    "vendor_id",
+    "vendor_name"
+   ],
+   "rows": [
+    [
+     89,
+     "2025-06-27",
+     "2025-07-07",
+     "partially_repaired",
+     2900,
+     7,
+     "Tejas Nair",
+     "external",
+     1,
+     "Bengaluru Systems Care"
+    ],
+    [
+     95,
+     "2025-07-08",
+     "2025-07-19",
+     "repaired",
+     2700,
+     8,
+     "Hemant Naik",
+     "external",
+     1,
+     "Bengaluru Systems Care"
+    ]
+   ]
+  },
+  "unf_parts": {
+   "columns": [
+    "repair_id",
+    "part_id",
+    "part_name",
+    "part_number",
+    "unit_cost",
+    "quantity_used"
+   ],
+   "rows": [
+    [
+     89,
+     3,
+     "HDMI/VGA display cable",
+     "LT-HDMI-CBL",
+     320,
+     1
+    ],
+    [
+     89,
+     4,
+     "24-inch LED monitor (replacement)",
+     "LT-MON-24",
+     8900,
+     1
+    ],
+    [
+     95,
+     3,
+     "HDMI/VGA display cable",
+     "LT-HDMI-CBL",
+     320,
+     1
+    ],
+    [
+     95,
+     4,
+     "24-inch LED monitor (replacement)",
+     "LT-MON-24",
+     8900,
+     1
+    ]
+   ]
+  }
+ },
+ "unf_failure_id": 79,
+ "mongo": {
+  "failure_nlp": 309,
+  "technician_notes": 307,
+  "diagnostic_logs": 144,
+  "photos.files": 0
+ },
+ "mongo_sample_nlp": {
+  "components": [],
+  "symptoms": [
+   "inaccurate reading"
+  ],
+  "fault_category": "calibration",
+  "confidence": 1.0,
+  "category_scores": {
+   "calibration": 3.5
+  },
+  "keywords": [
+   "current",
+   "fluctuating",
+   "limit",
+   "output",
+   "voltage",
+   "working"
+  ],
+  "engine": "spaCy 3.8.3 rule-based (EntityRuler)",
+  "processed_at": "2024-12-06 13:23:00",
+  "failure_id": 1,
+  "equipment_id": 119,
+  "source": "report_description",
+  "type_chosen_by": "user"
+ },
+ "mongo_sample_diag": {
+  "failure_id": 6,
+  "equipment_id": 82,
+  "source": "Bench inspection",
+  "summary": "Diagnosis for failure #6 (physical damage)",
+  "readings": {
+   "visual_check": "loose connector",
+   "supply_v": 11.66
+  },
+  "log_text": null,
+  "logged_by": null,
+  "logged_by_name": "seed",
+  "logged_at": "2024-12-18 14:21:00"
+ },
+ "mongo_sample_note": {
+  "failure_id": 1,
+  "repair_id": 1,
+  "equipment_id": 119,
+  "kind": "completion",
+  "author_id": 64,
+  "author_name": "Varun Gowda",
+  "author_role": "technician",
+  "text": "Opened the unit and inspected the dc power supply. Found the fault, fixed it and tested for 30 minutes.",
+  "nlp": {
+   "components": [
+    "power supply"
+   ],
+   "symptoms": [],
+   "fault_category": "power_supply",
+   "confidence": 1.0,
+   "category_scores": {
+    "power_supply": 3
+   },
+   "keywords": [
+    "fault",
+    "fixed",
+    "found",
+    "inspected",
+    "minutes",
+    "opened",
+    "power",
+    "supply",
+    "tested",
+    "unit"
+   ],
+   "engine": "spaCy 3.8.3 rule-based (EntityRuler)",
+   "processed_at": "2026-12-02 20:08:37.014000"
+  },
+  "created_at": "2024-12-08 15:03:00"
+ },
+ "mongo_top_components": [
+  {
+   "_id": "display",
+   "count": 58
+  },
+  {
+   "_id": "power supply",
+   "count": 40
+  },
+  {
+   "_id": "cooling fan",
+   "count": 40
+  },
+  {
+   "_id": "switch / router",
+   "count": 28
+  },
+  {
+   "_id": "cable / connector",
+   "count": 26
+  },
+  {
+   "_id": "operating system",
+   "count": 22
+  },
+  {
+   "_id": "microcontroller",
+   "count": 21
+  },
+  {
+   "_id": "knob / button",
+   "count": 20
+  }
+ ],
+ "mongo_categories": [
+  {
+   "_id": "power_supply",
+   "count": 53
+  },
+  {
+   "_id": "display",
+   "count": 46
+  },
+  {
+   "_id": "network",
+   "count": 34
+  },
+  {
+   "_id": "overheating",
+   "count": 34
+  },
+  {
+   "_id": "physical_damage",
+   "count": 32
+  },
+  {
+   "_id": "electrical",
+   "count": 31
+  },
+  {
+   "_id": "calibration",
+   "count": 30
+  },
+  {
+   "_id": "software",
+   "count": 30
+  },
+  {
+   "_id": "mechanical",
+   "count": 17
+  },
+  {
+   "_id": "other",
+   "count": 2
+  }
+ ]
+}
