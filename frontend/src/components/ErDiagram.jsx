@@ -58,7 +58,7 @@ export default function ErDiagram({ tables, selected, onSelect }) {
           : `M${x1} ${y1} C${x1 + bend} ${y1}, ${x2 - bend} ${y2}, ${x2} ${y2}`;
         const hot = selected && (selected === l.from || selected === l.referenced_table_name);
         return (
-          <path key={l.constraint_name} d={d} fill="none" stroke={hot ? '#2f5bea' : '#b9c1ca'} strokeWidth={hot ? 1.8 : 1.2}
+          <path key={l.constraint_name} d={d} fill="none" stroke={hot ? '#00809a' : '#b9c1ca'} strokeWidth={hot ? 1.8 : 1.2}
                 markerStart="url(#many)" markerEnd="url(#one)">
             <title>{`${l.from}.${l.column_name} → ${l.referenced_table_name}.${l.referenced_column_name} (on delete ${l.delete_rule.toLowerCase()})`}</title>
           </path>
@@ -71,17 +71,17 @@ export default function ErDiagram({ tables, selected, onSelect }) {
         return (
           <g key={t.name} transform={`translate(${x} ${y})`} className="cursor-pointer" onClick={() => onSelect(t.name)}
              role="button" tabIndex={0} aria-label={`Table ${t.name}`} onKeyDown={e => e.key === 'Enter' && onSelect(t.name)}>
-            <rect width={W} height={h} rx="8" fill="#fff" stroke={active ? '#2f5bea' : '#d5dbe1'} strokeWidth={active ? 2 : 1} />
-            <path d={`M0 8 a8 8 0 0 1 8 -8 h${W - 16} a8 8 0 0 1 8 8 v${HEAD - 8} h-${W} z`} fill={active ? '#e8eefd' : '#f3f5f7'} />
-            <text x="12" y="21" fontSize="13.5" fontWeight="600" fill="#17212b" fontFamily="Instrument Sans Variable, sans-serif">{t.name}</text>
+            <rect width={W} height={h} rx="8" fill="#fff" stroke={active ? '#00809a' : '#d5dbe1'} strokeWidth={active ? 2 : 1} />
+            <path d={`M0 8 a8 8 0 0 1 8 -8 h${W - 16} a8 8 0 0 1 8 8 v${HEAD - 8} h-${W} z`} fill={active ? '#e0f0f2' : '#eef3f3'} />
+            <text x="12" y="21" fontSize="13.5" fontWeight="600" fill="#10262b" fontFamily="Instrument Sans Variable, sans-serif">{t.name}</text>
             <text x={W - 12} y="21" fontSize="11" textAnchor="end" fill="#7f8a95" fontFamily="Geist Mono Variable, monospace">{t.rows} rows</text>
             {t.columns.map((c, i) => (
               <g key={c.name} transform={`translate(0 ${HEAD + i * ROW})`}>
                 <text x="12" y="14" fontSize="11.5" fontFamily="Geist Mono Variable, monospace"
-                      fill={c.pk ? '#17212b' : '#4f5b67'} fontWeight={c.pk ? 600 : 400} textDecoration={c.pk ? 'underline' : 'none'}>
+                      fill={c.pk ? '#10262b' : '#4f5b67'} fontWeight={c.pk ? 600 : 400} textDecoration={c.pk ? 'underline' : 'none'}>
                   {c.name}
                 </text>
-                <text x={W - 12} y="14" fontSize="10.5" textAnchor="end" fontFamily="Geist Mono Variable, monospace" fill={c.references ? '#2f5bea' : '#9aa3ad'}>
+                <text x={W - 12} y="14" fontSize="10.5" textAnchor="end" fontFamily="Geist Mono Variable, monospace" fill={c.references ? '#00809a' : '#9aa3ad'}>
                   {c.pk && c.references ? 'PK FK' : c.pk ? 'PK' : c.references ? 'FK' : c.unique ? 'UQ' : ''}
                 </text>
               </g>

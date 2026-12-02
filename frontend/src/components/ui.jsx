@@ -4,15 +4,15 @@ import { cap } from '../lib/format';
 // ---- status vocabulary (status colors always come with a text label)
 const EQUIPMENT = {
   working: ['bg-ok', 'Working'],
-  under_repair: ['bg-signal', 'Under repair'],
-  out_of_service: ['bg-fault', 'Out of service'],
+  under_repair: ['bg-petrol', 'Under repair'],
+  out_of_service: ['hazard', 'Out of service'],
   retired: ['bg-retired', 'Retired'],
 };
 const REPORT = {
-  reported: ['bg-fault', 'Reported'],
-  assigned: ['bg-warn', 'Assigned'],
+  reported: ['bg-saffron', 'Reported'],
+  assigned: ['bg-ok', 'Assigned'],
   in_progress: ['bg-signal', 'In progress'],
-  resolved: ['bg-ok', 'Resolved'],
+  resolved: ['bg-petrol', 'Resolved'],
   closed: ['bg-retired', 'Closed'],
 };
 const SEVERITY = {
@@ -207,7 +207,7 @@ export function highlight(sql = '') {
   let m;
   while ((m = re.exec(sql))) {
     if (m.index > last) parts.push(sql.slice(last, m.index));
-    const cls = m[1] ? 'text-[#b8573f]' : m[2] ? 'text-[#9aa3ad] italic' : 'text-[#2f5bea] font-medium';
+    const cls = m[1] ? 'text-[#b8701a]' : m[2] ? 'text-[#9aa3ad] italic' : 'text-[#00809a] font-medium';
     parts.push(<span key={m.index} className={cls}>{m[0]}</span>);
     last = re.lastIndex;
   }

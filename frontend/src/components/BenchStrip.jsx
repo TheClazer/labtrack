@@ -2,9 +2,9 @@ import { useNavigate } from 'react-router-dom';
 import { EquipmentStatus } from './ui';
 
 const TICK = {
-  working: 'bg-ok/80 hover:bg-ok',
-  under_repair: 'bg-signal hover:bg-signal-deep',
-  out_of_service: 'bg-fault hover:bg-[#a8452f]',
+  working: 'bg-ok hover:bg-signal',
+  under_repair: 'bg-petrol hover:bg-petrol-deep',
+  out_of_service: 'hazard ring-1 ring-ink/40 hover:opacity-80',
   retired: 'bg-rule-strong hover:bg-retired',
 };
 

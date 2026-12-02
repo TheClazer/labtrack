@@ -20,10 +20,10 @@ export default function SqlDrawer() {
     <>
       <button
         onClick={() => setOpen(o => !o)}
-        className="fixed bottom-5 right-5 z-40 h-10 pl-3 pr-4 rounded-full bg-ink text-white text-[13.5px] font-medium shadow-[0_8px_24px_-8px_rgba(22,32,42,.5)] flex items-center gap-2 hover:bg-[#25313d]"
+        className="fixed bottom-5 right-5 z-40 h-10 pl-3 pr-4 rounded-full bg-petrol text-white text-[13.5px] font-medium shadow-[0_8px_24px_-8px_rgba(8,61,71,.6)] flex items-center gap-2 hover:bg-petrol-deep"
         aria-expanded={open}
       >
-        <span className="mono text-[12px] bg-white/15 rounded px-1.5 py-0.5">SQL</span>
+        <span className="mono text-[12px] bg-saffron text-ink font-semibold rounded px-1.5 py-0.5">SQL</span>
         {count ? `${count} ${count === 1 ? 'request' : 'requests'} on this screen` : 'No queries yet'}
       </button>
       {open && (

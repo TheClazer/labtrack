@@ -27,15 +27,16 @@ export default function Overview() {
 
   return (
     <div className="space-y-12">
-      <header>
-        <p className="text-muted text-[14px]">{new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
+      <header className="relative overflow-hidden rounded-[14px] bg-petrol text-white px-7 pt-7 pb-6 -mt-2">
+        <div className="absolute inset-x-0 top-0 h-1.5 hazard" aria-hidden="true" />
+        <p className="text-white/60 text-[14px]">{new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
         <h1 className="text-[30px] leading-tight font-semibold mt-1 max-w-[34ch]">
           {working} of {inService} instruments are working.{' '}
-          <span className="text-graphite font-normal">
-            {h.open_failures} faults are open{waiting ? `, ${waiting} waiting for a technician` : ''}.
+          <span className="text-white/70 font-normal">
+            <span className="text-saffron font-semibold">{h.open_failures} faults</span> are open{waiting ? `, ${waiting} waiting for a technician` : ''}.
           </span>
         </h1>
-        <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-3 text-[14px]">
+        <dl className="mt-6 pt-5 border-t border-white/15 flex flex-wrap gap-x-10 gap-y-3 text-[14px] [&_dt]:text-white/60">
           <Metric label="Mean time between failures" value={h.mtbf_days ? `${num(h.mtbf_days, 0)} days` : '—'} />
           <Metric label="Mean time to repair" value={h.mttr_days ? `${num(h.mttr_days)} days` : '—'} />
           <Metric label="Repair spend, last 12 months" value={inr(h.repair_spend_12m)} />

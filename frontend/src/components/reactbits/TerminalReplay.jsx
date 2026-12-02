@@ -4,8 +4,8 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
 
 const TAG_CLASS = {
-  success: 'text-[#2449c6]', error: 'text-[#c8553d]', warning: 'text-[#b8573f]', info: 'text-[#2f5bea]',
-  accent: 'text-[#2f5bea]', muted: 'text-[#7f8a95]', dim: 'text-[#9aa3ad]', bold: 'font-semibold',
+  success: 'text-[#0b4f5c]', error: 'text-[#c25a1c]', warning: 'text-[#b8701a]', info: 'text-[#00809a]',
+  accent: 'text-[#00809a]', muted: 'text-[#7f8a95]', dim: 'text-[#9aa3ad]', bold: 'font-semibold',
 };
 
 function Rich({ text }) {
@@ -134,7 +134,7 @@ const TerminalReplay = forwardRef(function TerminalReplay(
         {lines.map((l, i) => (
           <div key={i} className="whitespace-pre-wrap break-words">
             {l.kind === 'command' ? (
-              <><span className="text-[#2f5bea] select-none">{prompt} </span>{l.text}</>
+              <><span className="text-[#00809a] select-none">{prompt} </span>{l.text}</>
             ) : (
               <Rich text={l.text} />
             )}
@@ -142,7 +142,7 @@ const TerminalReplay = forwardRef(function TerminalReplay(
         ))}
         {typing !== null && (
           <div className="whitespace-pre-wrap break-words">
-            <span className="text-[#2f5bea] select-none">{prompt} </span>{typing}
+            <span className="text-[#00809a] select-none">{prompt} </span>{typing}
             <span className="inline-block w-[0.55em] h-[1.1em] align-[-0.2em] bg-[#26313c] ml-px" style={{ animation: 'blink 1s steps(1) infinite' }} />
           </div>
         )}

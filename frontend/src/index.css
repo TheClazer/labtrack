@@ -6,32 +6,37 @@
   --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Consolas, monospace;
 
-  /* LabTrack signature palette: four colours, used consistently.
-     Ink   #17212B  text, primary actions
-     Cobalt #2F5BEA brand, links, healthy / in-progress states
-     Ember #C8553D  faults, alerts, severity (never decoration)
-     Mist  #F1F4F9  the cool page base everything sits on */
-  --color-paper: #f1f4f9;
+  /* LabTrack signature palette, taken from the lab bench:
+     Petrol  #0B4F5C  brand: header band, primary actions, healthy states
+     Teal    #00809A  interactive: links, selection, in-progress
+     Saffron #E8952A  lab caution-tape yellow: the call to action, faults, hazard stripes
+     Bench   #EDF1F1  the cool grey-green base everything sits on */
+  --color-paper: #edf1f1;
   --color-surface: #ffffff;
-  --color-ink: #17212b;
-  --color-graphite: #4b5868;
-  --color-muted: #7c8899;
-  --color-rule: #dfe5ee;
-  --color-rule-strong: #c9d2de;
-  --color-wash: #eaeff6;
+  --color-ink: #10262b;
+  --color-graphite: #44595e;
+  --color-muted: #768a8e;
+  --color-rule: #d6e0e1;
+  --color-rule-strong: #bfcdcf;
+  --color-wash: #e4ebeb;
 
-  --color-signal: #2f5bea;
-  --color-signal-deep: #2449c6;
-  --color-signal-soft: #e8eefd;
+  --color-petrol: #0b4f5c;
+  --color-petrol-deep: #083d47;
+  --color-saffron: #e8952a;
+  --color-saffron-deep: #d07f17;
 
-  /* states are drawn from the same family, not new hues */
-  --color-ok: #7f9af0;          /* working: light cobalt */
-  --color-ok-soft: #e8eefd;
-  --color-warn: #b8573f;        /* needs attention: ember, softer weight */
-  --color-warn-soft: #f8ebe7;
-  --color-fault: #c8553d;       /* fault: ember */
-  --color-fault-soft: #f9e9e5;
-  --color-retired: #a7b1bf;
+  --color-signal: #00809a;
+  --color-signal-deep: #0b4f5c;
+  --color-signal-soft: #e0f0f2;
+
+  /* states come from the same two hues, not new ones */
+  --color-ok: #7fbcc6;          /* working: light petrol */
+  --color-ok-soft: #e0f0f2;
+  --color-warn: #b8701a;        /* needs attention: saffron, text-safe */
+  --color-warn-soft: #fbefdd;
+  --color-fault: #c25a1c;       /* fault: burnt saffron */
+  --color-fault-soft: #fbe9dc;
+  --color-retired: #a9b8ba;
 
   --radius-card: 10px;
 }
@@ -40,7 +45,7 @@
   html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
   body { @apply bg-paper text-ink font-sans; font-size: 15px; line-height: 1.5; font-feature-settings: "ss01", "tnum"; }
   h1, h2, h3 { letter-spacing: -0.015em; }
-  ::selection { background: #cfdcfd; }
+  ::selection { background: #f7d49f; }
   :focus-visible { outline: 2px solid var(--color-signal); outline-offset: 2px; border-radius: 4px; }
   input, select, textarea, button { font: inherit; color: inherit; }
 }
@@ -51,7 +56,15 @@
   border-radius: .375rem; font-size: 14px; font-weight: 500; transition: background-color .15s, color .15s, border-color .15s; cursor: pointer;
   &:disabled { opacity: .5; cursor: not-allowed; }
 }
-@utility btn-primary { @apply btn bg-ink text-white hover:bg-[#25313d]; }
+@utility btn-primary { @apply btn bg-petrol text-white hover:bg-petrol-deep; }
+@utility btn-saffron { @apply btn bg-saffron text-ink font-semibold hover:bg-saffron-deep; }
+/* caution-tape stripes, the signature motif for anything faulty */
+@utility hazard {
+  background-image: repeating-linear-gradient(-45deg, var(--color-saffron) 0 5px, var(--color-ink) 5px 10px);
+}
+@utility hazard-soft {
+  background-image: repeating-linear-gradient(-45deg, var(--color-saffron) 0 3px, #f4c47f 3px 6px);
+}
 @utility btn-signal { @apply btn bg-signal text-white hover:bg-signal-deep; }
 @utility btn-quiet { @apply btn border border-rule-strong bg-surface hover:bg-wash; }
 @utility btn-ghost { @apply btn text-graphite hover:bg-wash; }
