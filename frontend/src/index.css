@@ -7,36 +7,36 @@
   --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Consolas, monospace;
 
   /* LabTrack signature palette, taken from the lab bench:
-     Petrol  #0B4F5C  brand: header band, primary actions, healthy states
-     Teal    #00809A  interactive: links, selection, in-progress
+     Bottle green #123F31  brand: header band, primary actions
+     Jade    #14835C  interactive: links, selection, healthy states
      Saffron #E8952A  lab caution-tape yellow: the call to action, faults, hazard stripes
      Bench   #EDF1F1  the cool grey-green base everything sits on */
-  --color-paper: #edf1f1;
+  --color-paper: #eef1ed;
   --color-surface: #ffffff;
-  --color-ink: #10262b;
-  --color-graphite: #44595e;
-  --color-muted: #768a8e;
-  --color-rule: #d6e0e1;
-  --color-rule-strong: #bfcdcf;
-  --color-wash: #e4ebeb;
+  --color-ink: #10241d;
+  --color-graphite: #45584f;
+  --color-muted: #778a80;
+  --color-rule: #d7e0da;
+  --color-rule-strong: #c2cfc7;
+  --color-wash: #e4ebe6;
 
-  --color-petrol: #0b4f5c;
-  --color-petrol-deep: #083d47;
+  --color-brand: #123f31;
+  --color-brand-deep: #0c2e24;
   --color-saffron: #e8952a;
   --color-saffron-deep: #d07f17;
 
-  --color-signal: #00809a;
-  --color-signal-deep: #0b4f5c;
-  --color-signal-soft: #e0f0f2;
+  --color-signal: #14835c;
+  --color-signal-deep: #123f31;
+  --color-signal-soft: #e3f2ea;
 
   /* states come from the same two hues, not new ones */
-  --color-ok: #7fbcc6;          /* working: light petrol */
-  --color-ok-soft: #e0f0f2;
+  --color-ok: #6cc29c;          /* working: light brand */
+  --color-ok-soft: #e3f2ea;
   --color-warn: #b8701a;        /* needs attention: saffron, text-safe */
   --color-warn-soft: #fbefdd;
   --color-fault: #c25a1c;       /* fault: burnt saffron */
   --color-fault-soft: #fbe9dc;
-  --color-retired: #a9b8ba;
+  --color-retired: #aab8af;
 
   --radius-card: 10px;
 }
@@ -56,7 +56,7 @@
   border-radius: .375rem; font-size: 14px; font-weight: 500; transition: background-color .15s, color .15s, border-color .15s; cursor: pointer;
   &:disabled { opacity: .5; cursor: not-allowed; }
 }
-@utility btn-primary { @apply btn bg-petrol text-white hover:bg-petrol-deep; }
+@utility btn-primary { @apply btn bg-brand text-white hover:bg-brand-deep; }
 @utility btn-saffron { @apply btn bg-saffron text-ink font-semibold hover:bg-saffron-deep; }
 /* caution-tape stripes, the signature motif for anything faulty */
 @utility hazard {

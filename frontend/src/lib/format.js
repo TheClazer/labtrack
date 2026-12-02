@@ -25,6 +25,6 @@ export const monthLabel = m => {
 };
 
 // Categorical series colors, validated for CVD and normal vision (fixed order, never cycled).
-// Only the signature hues: teal, saffron, light teal, burnt saffron.
-export const SERIES = ['#00809A', '#E8952A', '#3FB4C4', '#C25A1C'];
-export const OTHER = '#BFCDCF';
+// Only the signature hues: jade, saffron, light jade, burnt saffron.
+export const SERIES = ['#14835C', '#E8952A', '#6CC29C', '#C25A1C'];
+export const OTHER = '#C2CFC7';

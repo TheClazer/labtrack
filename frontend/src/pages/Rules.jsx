@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import TerminalReplay from '../components/reactbits/TerminalReplay';
 import { Loading, PageHead, SqlBlock } from '../components/ui';
 import { api } from '../lib/api';
 import { useApi } from '../lib/useApi';
@@ -19,7 +20,30 @@ export default function Rules() {
       setRunning(null);
     }
   };
-  const runAll = async () => { for (const t of data) await run(t.id); };
+  const [session, setSession] = useState(null);
+  const runAll = async () => {
+    const out = [];
+    for (const t of data) {
+      setRunning(t.id);
+      try {
+        const r = await api(`/api/db/integrity/${t.id}/run`, { method: 'POST' });
+        out.push([t, r]);
+        setResults(x => ({ ...x, [t.id]: r }));
+      } catch { /* shown per test */ }
+    }
+    setRunning(null);
+    setSession(out);
+  };
+
+  const script = session && [
+    { type: 'command', text: 'START TRANSACTION;' },
+    ...session.flatMap(([t, r]) => [
+      { type: 'command', text: t.sql.split('\n')[0] + (t.sql.includes('\n') ? ' …' : ';') },
+      { type: 'output', lines: [r.blocked ? `[error]ERROR ${r.mysql_code}: ${r.message}[/error]` : `[success]Query OK, ${r.rows_affected} row(s) affected[/success] [muted](cascade, rolled back)[/muted]`] },
+    ]),
+    { type: 'command', text: 'ROLLBACK;' },
+    { type: 'output', lines: ['[success]Query OK, 0 rows affected[/success] [muted]— nothing was saved[/muted]'] },
+  ];
 
   const kinds = data ? [...new Set(data.map(t => t.kind))] : [];
   const tested = Object.keys(results).length;
@@ -31,6 +55,12 @@ export default function Rules() {
         sub="Try to break the data. Each statement below runs for real inside a transaction that is rolled back afterwards, so nothing is saved, and MySQL's own answer is shown.">
         <button className="btn-primary" onClick={runAll} disabled={!!running || !data}>Run every test</button>
       </PageHead>
+      {script && (
+        <div className="mb-8">
+          <TerminalReplay key={session.length + String(Date.now()).slice(0, 8)} script={script} title="mysql: labtrack, integrity session" prompt="mysql>"
+            height={340} typingSpeed={140} lineDelay={30} startDelay={100} fontSize={12.5} />
+        </div>
+      )}
       {tested > 0 && <p className="mb-6 text-[15px]"><span className="font-semibold">{held} of {tested}</span> rules held. Data in the database is unchanged.</p>}
       {loading && <Loading />}
       <div className="space-y-10">

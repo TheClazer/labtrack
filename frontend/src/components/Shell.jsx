@@ -8,8 +8,8 @@ export function Wordmark({ className = '' }) {
   return (
     <span className={`inline-flex items-center gap-2 font-semibold tracking-tight ${className}`}>
       <svg viewBox="0 0 32 32" className="size-6" aria-hidden="true">
-        <rect width="32" height="32" rx="7" fill="#0B4F5C" />
-        <rect x="7" y="9" width="3" height="14" rx="1.5" fill="#00809A" />
+        <rect width="32" height="32" rx="7" fill="#123F31" />
+        <rect x="7" y="9" width="3" height="14" rx="1.5" fill="#14835C" />
         <rect x="12.5" y="9" width="3" height="14" rx="1.5" fill="#fff" />
         <rect x="18" y="9" width="3" height="14" rx="1.5" fill="#fff" />
         <rect x="23.5" y="9" width="3" height="14" rx="1.5" fill="#E8952A" />
@@ -37,7 +37,7 @@ export default function Shell() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <header className="sticky top-0 z-30 bg-petrol text-white">
+      <header className="sticky top-0 z-30 bg-brand text-white">
         <div className="max-w-[1240px] mx-auto px-5 h-14 flex items-center gap-6">
           <NavLink to="/" className="shrink-0"><Wordmark /></NavLink>
           <nav className="flex-1 flex items-stretch self-stretch gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Main">

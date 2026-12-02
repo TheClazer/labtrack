@@ -3,7 +3,7 @@ import { EquipmentStatus } from './ui';
 
 const TICK = {
   working: 'bg-ok hover:bg-signal',
-  under_repair: 'bg-petrol hover:bg-petrol-deep',
+  under_repair: 'bg-brand hover:bg-brand-deep',
   out_of_service: 'hazard ring-1 ring-ink/40 hover:opacity-80',
   retired: 'bg-rule-strong hover:bg-retired',
 };

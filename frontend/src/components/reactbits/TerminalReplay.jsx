@@ -4,8 +4,8 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
 
 const TAG_CLASS = {
-  success: 'text-[#0b4f5c]', error: 'text-[#c25a1c]', warning: 'text-[#b8701a]', info: 'text-[#00809a]',
-  accent: 'text-[#00809a]', muted: 'text-[#7f8a95]', dim: 'text-[#9aa3ad]', bold: 'font-semibold',
+  success: 'text-[#7fd1a8]', error: 'text-[#f0895a]', warning: 'text-[#f2b45a]', info: 'text-[#7fd1a8]',
+  accent: 'text-[#e8952a]', muted: 'text-[#7d8c85]', dim: 'text-[#5f6d67]', bold: 'font-semibold',
 };
 
 function Rich({ text }) {
@@ -110,23 +110,23 @@ const TerminalReplay = forwardRef(function TerminalReplay(
 
   return (
     <div
-      className={`overflow-hidden rounded-xl border border-[#dfe3e8] bg-[#fbfcfd] ${className}`}
+      className={`overflow-hidden rounded-xl border border-[#1f2a26] bg-[#0b100e] shadow-[0_18px_40px_-24px_rgba(0,0,0,.6)] ${className}`}
       style={style}
     >
       {chrome === 'window' && (
-        <div className="flex items-center gap-2 px-3.5 h-9 border-b border-[#e8ebef] bg-white">
+        <div className="flex items-center gap-2 px-3.5 h-9 border-b border-[#1c2622] bg-[#121915]">
           <span className="flex gap-1.5" aria-hidden="true">
-            <i className="block size-2.5 rounded-full bg-[#d9dde2]" />
-            <i className="block size-2.5 rounded-full bg-[#d9dde2]" />
-            <i className="block size-2.5 rounded-full bg-[#d9dde2]" />
+            <i className="block size-2.5 rounded-full bg-[#2c3833]" />
+            <i className="block size-2.5 rounded-full bg-[#2c3833]" />
+            <i className="block size-2.5 rounded-full bg-[#2c3833]" />
           </span>
-          <span className="flex-1 text-center text-[12px] text-[#7f8a95] font-mono truncate">{title}</span>
+          <span className="flex-1 text-center text-[12px] text-[#7d8c85] font-mono truncate">{title}</span>
           <span className="w-10" />
         </div>
       )}
       <div
         ref={bodyRef}
-        className="overflow-auto px-4 py-3 font-mono text-[#26313c]"
+        className="overflow-auto px-4 py-3 font-mono text-[#d9e4de]"
         style={{ height, fontSize, lineHeight }}
         role="log"
         aria-live="polite"
@@ -134,7 +134,7 @@ const TerminalReplay = forwardRef(function TerminalReplay(
         {lines.map((l, i) => (
           <div key={i} className="whitespace-pre-wrap break-words">
             {l.kind === 'command' ? (
-              <><span className="text-[#00809a] select-none">{prompt} </span>{l.text}</>
+              <><span className="text-[#e8952a] select-none">{prompt} </span>{l.text}</>
             ) : (
               <Rich text={l.text} />
             )}
@@ -142,8 +142,8 @@ const TerminalReplay = forwardRef(function TerminalReplay(
         ))}
         {typing !== null && (
           <div className="whitespace-pre-wrap break-words">
-            <span className="text-[#00809a] select-none">{prompt} </span>{typing}
-            <span className="inline-block w-[0.55em] h-[1.1em] align-[-0.2em] bg-[#26313c] ml-px" style={{ animation: 'blink 1s steps(1) infinite' }} />
+            <span className="text-[#e8952a] select-none">{prompt} </span>{typing}
+            <span className="inline-block w-[0.55em] h-[1.1em] align-[-0.2em] bg-[#d9e4de] ml-px" style={{ animation: 'blink 1s steps(1) infinite' }} />
           </div>
         )}
       </div>

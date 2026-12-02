@@ -20,7 +20,7 @@ export default function SqlDrawer() {
     <>
       <button
         onClick={() => setOpen(o => !o)}
-        className="fixed bottom-5 right-5 z-40 h-10 pl-3 pr-4 rounded-full bg-petrol text-white text-[13.5px] font-medium shadow-[0_8px_24px_-8px_rgba(8,61,71,.6)] flex items-center gap-2 hover:bg-petrol-deep"
+        className="fixed bottom-5 right-5 z-40 h-10 pl-3 pr-4 rounded-full bg-brand text-white text-[13.5px] font-medium shadow-[0_8px_24px_-8px_rgba(12,46,36,.55)] flex items-center gap-2 hover:bg-brand-deep"
         aria-expanded={open}
       >
         <span className="mono text-[12px] bg-saffron text-ink font-semibold rounded px-1.5 py-0.5">SQL</span>

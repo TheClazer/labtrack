@@ -1,10 +1,11 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { cap } from '../lib/format';
+import StaggeredText from './reactbits/StaggeredText';
 
 // ---- status vocabulary (status colors always come with a text label)
 const EQUIPMENT = {
   working: ['bg-ok', 'Working'],
-  under_repair: ['bg-petrol', 'Under repair'],
+  under_repair: ['bg-brand', 'Under repair'],
   out_of_service: ['hazard', 'Out of service'],
   retired: ['bg-retired', 'Retired'],
 };
@@ -12,7 +13,7 @@ const REPORT = {
   reported: ['bg-saffron', 'Reported'],
   assigned: ['bg-ok', 'Assigned'],
   in_progress: ['bg-signal', 'In progress'],
-  resolved: ['bg-petrol', 'Resolved'],
+  resolved: ['bg-brand', 'Resolved'],
   closed: ['bg-retired', 'Closed'],
 };
 const SEVERITY = {
@@ -40,7 +41,7 @@ export function PageHead({ title, children, sub }) {
   return (
     <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
       <div className="min-w-0">
-        <h1 className="text-[26px] font-semibold leading-tight">{title}</h1>
+        <StaggeredText key={title} as="h1" text={title} segmentBy="chars" delay={22} duration={0.5} className="text-[30px] font-semibold leading-tight" />
         {sub && <p className="text-graphite mt-1 max-w-[70ch]">{sub}</p>}
       </div>
       {children && <div className="flex flex-wrap items-center gap-2">{children}</div>}
@@ -207,7 +208,7 @@ export function highlight(sql = '') {
   let m;
   while ((m = re.exec(sql))) {
     if (m.index > last) parts.push(sql.slice(last, m.index));
-    const cls = m[1] ? 'text-[#b8701a]' : m[2] ? 'text-[#9aa3ad] italic' : 'text-[#00809a] font-medium';
+    const cls = m[1] ? 'text-[#b8701a]' : m[2] ? 'text-[#9aa3ad] italic' : 'text-[#14835c] font-medium';
     parts.push(<span key={m.index} className={cls}>{m[0]}</span>);
     last = re.lastIndex;
   }

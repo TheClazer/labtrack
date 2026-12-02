@@ -1,6 +1,9 @@
 import { Link, useNavigate } from 'react-router-dom';
 import BenchStrip from '../components/BenchStrip';
 import GradientASCII from '../components/reactbits/GradientASCII';
+import StaggeredText from '../components/reactbits/StaggeredText';
+import AuditConsole from '../components/AuditConsole';
+import OpenQueue from '../components/OpenQueue';
 import { CostTrend, FailureTrend, HBars } from '../components/Charts';
 import { ErrorNote, Loading, ReportStatus, Section, Severity } from '../components/ui';
 import { useAuth } from '../lib/auth';
@@ -14,7 +17,7 @@ export default function Overview() {
   const labs = useApi('/api/labs');
   const equipment = useApi('/api/equipment?size=200&sort=lab');
   const alerts = useApi('/api/alerts');
-  const open = useApi('/api/failures?status=open&size=8');
+  const open = useApi('/api/failures?status=open&size=40');
 
   if (summary.loading && !summary.data) return <Loading label="Reading the registers" />;
   if (summary.error) return <ErrorNote error={summary.error} onRetry={summary.reload} />;
@@ -28,11 +31,11 @@ export default function Overview() {
 
   return (
     <div className="space-y-12">
-      <header className="relative overflow-hidden rounded-[14px] bg-petrol text-white px-7 pt-8 pb-6 -mt-2 min-h-[300px] flex flex-col justify-end">
+      <header className="relative overflow-hidden rounded-[14px] bg-brand text-white px-7 pt-8 pb-6 -mt-2 min-h-[300px] flex flex-col justify-end">
         <GradientASCII
           className="!absolute inset-0"
           style={{ maskImage: 'linear-gradient(to right, transparent 8%, black 62%)', WebkitMaskImage: 'linear-gradient(to right, transparent 8%, black 62%)' }}
-          colors={['#0b4f5c', '#1f7f8c', '#e8952a', '#ffe2b0']}
+          colors={['#123f31', '#1f7a55', '#e8952a', '#ffe2b0']}
           shape="horizon"
           characters=" .:-=+*x#%@"
           cellSize={15}
@@ -46,7 +49,7 @@ export default function Overview() {
         <div className="relative z-10 pointer-events-none [&_a]:pointer-events-auto">
         <p className="text-white/60 text-[14px]">{new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
         <h1 className="text-[30px] leading-tight font-semibold mt-1 max-w-[34ch]">
-          {working} of {inService} instruments are working.{' '}
+          <StaggeredText as="span" text={`${working} of ${inService} instruments are working.`} delay={60} />{' '}
           <span className="text-white/70 font-normal">
             <span className="text-saffron font-semibold">{h.open_failures} faults</span> are open{waiting ? `, ${waiting} waiting for a technician` : ''}.
           </span>
@@ -66,23 +69,13 @@ export default function Overview() {
         </div>
       </Section>
 
+      <Section title="Straight from the database" aside="The newest audit rows, replayed as a mysql session">
+        <AuditConsole />
+      </Section>
+
       <div className="grid lg:grid-cols-[1.35fr_1fr] gap-8">
         <Section title="Open faults" aside={<Link className="text-signal hover:underline" to="/faults?status=open">All open faults</Link>}>
-          <div className="panel overflow-hidden">
-            <table className="table-quiet">
-              <thead><tr><th>Fault</th><th>Equipment</th><th>Severity</th><th>Status</th></tr></thead>
-              <tbody>
-                {open.data?.items.map(f => (
-                  <tr key={f.failure_id} className="clickable" onClick={() => navigate(`/faults/${f.failure_id}`)}>
-                    <td className="whitespace-nowrap"><span className="mono text-muted">#{f.failure_id}</span> <span className="text-muted text-[13px]">{ago(f.reported_date)}</span></td>
-                    <td className="max-w-[16rem]"><span className="block truncate">{f.equipment_name}</span><span className="block text-[12.5px] text-muted truncate">{f.lab_name}</span></td>
-                    <td><Severity value={f.severity} /></td>
-                    <td><ReportStatus value={f.report_status} /></td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          {open.data ? <OpenQueue items={open.data.items} total={open.data.total} /> : <Loading />}
         </Section>
 
         <Section title="Needs attention" aside={attention ? `${attention} items` : null}>
