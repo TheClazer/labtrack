@@ -207,7 +207,7 @@ export function highlight(sql = '') {
   let m;
   while ((m = re.exec(sql))) {
     if (m.index > last) parts.push(sql.slice(last, m.index));
-    const cls = m[1] ? 'text-[#2b7a56]' : m[2] ? 'text-[#9aa3ad] italic' : 'text-[#2f5bea] font-medium';
+    const cls = m[1] ? 'text-[#b8573f]' : m[2] ? 'text-[#9aa3ad] italic' : 'text-[#2f5bea] font-medium';
     parts.push(<span key={m.index} className={cls}>{m[0]}</span>);
     last = re.lastIndex;
   }

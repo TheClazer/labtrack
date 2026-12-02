@@ -6,26 +6,32 @@
   --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Consolas, monospace;
 
-  --color-paper: #f7f8fa;
+  /* LabTrack signature palette: four colours, used consistently.
+     Ink   #17212B  text, primary actions
+     Cobalt #2F5BEA brand, links, healthy / in-progress states
+     Ember #C8553D  faults, alerts, severity (never decoration)
+     Mist  #F1F4F9  the cool page base everything sits on */
+  --color-paper: #f1f4f9;
   --color-surface: #ffffff;
-  --color-ink: #16202a;
-  --color-graphite: #4f5b67;
-  --color-muted: #7f8a95;
-  --color-rule: #e3e7eb;
-  --color-rule-strong: #cdd3da;
-  --color-wash: #f1f3f6;
+  --color-ink: #17212b;
+  --color-graphite: #4b5868;
+  --color-muted: #7c8899;
+  --color-rule: #dfe5ee;
+  --color-rule-strong: #c9d2de;
+  --color-wash: #eaeff6;
 
   --color-signal: #2f5bea;
-  --color-signal-deep: #2448c4;
-  --color-signal-soft: #ebf0fe;
+  --color-signal-deep: #2449c6;
+  --color-signal-soft: #e8eefd;
 
-  --color-ok: #2b7a56;
-  --color-ok-soft: #e7f3ec;
-  --color-warn: #a8640f;
-  --color-warn-soft: #fbf1e2;
-  --color-fault: #b8372b;
-  --color-fault-soft: #fbeceb;
-  --color-retired: #9aa3ad;
+  /* states are drawn from the same family, not new hues */
+  --color-ok: #7f9af0;          /* working: light cobalt */
+  --color-ok-soft: #e8eefd;
+  --color-warn: #b8573f;        /* needs attention: ember, softer weight */
+  --color-warn-soft: #f8ebe7;
+  --color-fault: #c8553d;       /* fault: ember */
+  --color-fault-soft: #f9e9e5;
+  --color-retired: #a7b1bf;
 
   --radius-card: 10px;
 }

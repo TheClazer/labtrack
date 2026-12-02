@@ -4,7 +4,7 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
 
 const TAG_CLASS = {
-  success: 'text-[#2b7a56]', error: 'text-[#b8372b]', warning: 'text-[#a8640f]', info: 'text-[#2f5bea]',
+  success: 'text-[#2449c6]', error: 'text-[#c8553d]', warning: 'text-[#b8573f]', info: 'text-[#2f5bea]',
   accent: 'text-[#2f5bea]', muted: 'text-[#7f8a95]', dim: 'text-[#9aa3ad]', bold: 'font-semibold',
 };
 

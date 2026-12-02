@@ -25,5 +25,6 @@ export const monthLabel = m => {
 };
 
 // Categorical series colors, validated for CVD and normal vision (fixed order, never cycled).
-export const SERIES = ['#2F5BEA', '#00A58C', '#9A6BD8', '#D7881A', '#E05A8A'];
-export const OTHER = '#A9B1BA';
+// Only the signature hues and their tints: cobalt, ember, light cobalt, light ember.
+export const SERIES = ['#2F5BEA', '#C8553D', '#7F9AF0', '#DB8C74'];
+export const OTHER = '#C3CBD6';

@@ -8,11 +8,11 @@ export function Wordmark({ className = '' }) {
   return (
     <span className={`inline-flex items-center gap-2 font-semibold tracking-tight ${className}`}>
       <svg viewBox="0 0 32 32" className="size-6" aria-hidden="true">
-        <rect width="32" height="32" rx="7" fill="#16202A" />
+        <rect width="32" height="32" rx="7" fill="#17212B" />
         <rect x="7" y="9" width="3" height="14" rx="1.5" fill="#2F5BEA" />
         <rect x="12.5" y="9" width="3" height="14" rx="1.5" fill="#fff" />
         <rect x="18" y="9" width="3" height="14" rx="1.5" fill="#fff" />
-        <rect x="23.5" y="9" width="3" height="14" rx="1.5" fill="#BE3A2E" />
+        <rect x="23.5" y="9" width="3" height="14" rx="1.5" fill="#C8553D" />
       </svg>
       LabTrack
     </span>

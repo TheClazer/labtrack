@@ -63,7 +63,7 @@ export function CostTrend({ data }) {
         <Tooltip content={<TipBox money />} cursor={{ fill: 'rgba(22,32,42,.04)' }} />
         <Legend formatter={v => LegendText(v === 'service' ? 'service charges' : 'spare parts')} iconType="square" iconSize={9} wrapperStyle={{ paddingTop: 6 }} />
         <Bar dataKey="service" stackId="c" fill={SERIES[0]} stroke="#fff" strokeWidth={1} />
-        <Bar dataKey="parts" stackId="c" fill={SERIES[1]} stroke="#fff" strokeWidth={1} radius={[3, 3, 0, 0]} />
+        <Bar dataKey="parts" stackId="c" fill={SERIES[2]} stroke="#fff" strokeWidth={1} radius={[3, 3, 0, 0]} />
       </BarChart>
     </ResponsiveContainer>
   );

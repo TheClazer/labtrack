@@ -4,7 +4,7 @@ import { EquipmentStatus } from './ui';
 const TICK = {
   working: 'bg-ok/80 hover:bg-ok',
   under_repair: 'bg-signal hover:bg-signal-deep',
-  out_of_service: 'bg-fault hover:bg-[#9c2d22]',
+  out_of_service: 'bg-fault hover:bg-[#a8452f]',
   retired: 'bg-rule-strong hover:bg-retired',
 };
 
