@@ -15,8 +15,10 @@ def _req(name: str, default: str | None = None) -> str:
     return value
 
 
-DATABASE_URL = _req("DATABASE_URL")              # mysql+pymysql://user:pass@host:3306/labtrack
-MYSQL_SSL = os.getenv("MYSQL_SSL") == "1"                # hosted MySQL that requires TLS
+_raw_url = _req("DATABASE_URL")                  # mysql+pymysql://user:pass@host:3306/labtrack
+# Accept the URI exactly as hosted providers show it (e.g. Aiven: mysql://...?ssl-mode=REQUIRED).
+MYSQL_SSL = os.getenv("MYSQL_SSL") == "1" or "ssl-mode=required" in _raw_url.lower()
+DATABASE_URL = _raw_url.split("?", 1)[0].replace("mysql://", "mysql+pymysql://", 1)
 MONGO_URI =os.getenv("MONGO_URI", "mongodb://localhost:27017")
 MONGO_DB = os.getenv("MONGO_DB", "labtrack")
 JWT_SECRET = _req("JWT_SECRET", "dev-only-change-me")

@@ -28,8 +28,12 @@ load_dotenv(os.getenv("LABTRACK_ENV_FILE") or ROOT / ".env", override=True)   # 
 SQL_FILES = ["01_schema.sql", "02_routines.sql", "03_views.sql"]
 
 
+if "ssl-mode=required" in os.environ.get("DATABASE_URL", "").lower():   # Aiven-style URI
+    os.environ["MYSQL_SSL"] = "1"
+
+
 def app_url():
-    u = urlparse(os.environ["DATABASE_URL"].replace("mysql+pymysql://", "mysql://"))
+    u = urlparse(os.environ["DATABASE_URL"].split("?", 1)[0].replace("mysql+pymysql://", "mysql://"))
     return {"host": u.hostname or "127.0.0.1", "port": u.port or 3306, "user": unquote(u.username or ""),
             "password": unquote(u.password or ""), "database": (u.path or "/labtrack").lstrip("/")}
 
