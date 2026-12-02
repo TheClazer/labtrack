@@ -1,0 +1,114 @@
+{
+ "unique-serial": {
+  "blocked": true,
+  "code": 1062,
+  "message": "Duplicate entry 'LENTHIN-146828' for key 'equipment.uq_equipment_serial'",
+  "cascade": null,
+  "rolled_back": true
+ },
+ "fk-lab": {
+  "blocked": true,
+  "code": 1452,
+  "message": "Cannot add or update a child row: a foreign key constraint fails (`labtrack`.`equipment`, CONSTRAINT `fk_equipment_lab` FOREIGN KEY (`lab_id`) REFERENCES `laboratories` (`lab_id`) ON DELETE RESTRICT ON UPDATE CASCADE)",
+  "cascade": null,
+  "rolled_back": true
+ },
+ "restrict-lab": {
+  "blocked": true,
+  "code": 1451,
+  "message": "Cannot delete or update a parent row: a foreign key constraint fails (`labtrack`.`equipment`, CONSTRAINT `fk_equipment_lab` FOREIGN KEY (`lab_id`) REFERENCES `laboratories` (`lab_id`) ON DELETE RESTRICT ON UPDATE CASCADE)",
+  "cascade": null,
+  "rolled_back": true
+ },
+ "check-warranty": {
+  "blocked": true,
+  "code": 3819,
+  "message": "Check constraint 'ck_equipment_warranty' is violated.",
+  "cascade": null,
+  "rolled_back": true
+ },
+ "check-tech": {
+  "blocked": true,
+  "code": 3819,
+  "message": "Check constraint 'ck_technicians_vendor' is violated.",
+  "cascade": null,
+  "rolled_back": true
+ },
+ "check-cost": {
+  "blocked": true,
+  "code": 3819,
+  "message": "Check constraint 'ck_repairs_cost' is violated.",
+  "cascade": null,
+  "rolled_back": true
+ },
+ "check-dates": {
+  "blocked": true,
+  "code": 3819,
+  "message": "Check constraint 'ck_repairs_dates' is violated.",
+  "cascade": null,
+  "rolled_back": true
+ },
+ "trg-retired": {
+  "blocked": true,
+  "code": 1644,
+  "message": "Cannot report a failure on retired equipment",
+  "cascade": null,
+  "rolled_back": true
+ },
+ "trg-duplicate-open": {
+  "blocked": true,
+  "code": 1644,
+  "message": "An open report of this failure type already exists for this equipment",
+  "cascade": null,
+  "rolled_back": true
+ },
+ "trg-second-repair": {
+  "blocked": true,
+  "code": 1644,
+  "message": "This report already has an active repair",
+  "cascade": null,
+  "rolled_back": true
+ },
+ "trg-close-active": {
+  "blocked": true,
+  "code": 1644,
+  "message": "Finish the active repair before closing this report",
+  "cascade": null,
+  "rolled_back": true
+ },
+ "trg-reopen": {
+  "blocked": true,
+  "code": 1644,
+  "message": "A closed failure report cannot be reopened",
+  "cascade": null,
+  "rolled_back": true
+ },
+ "cascade": {
+  "blocked": false,
+  "code": null,
+  "message": null,
+  "cascade": [
+   {
+    "table": "Failure_Reports",
+    "before": 312,
+    "after": 311
+   },
+   {
+    "table": "Repairs",
+    "before": 327,
+    "after": 326
+   },
+   {
+    "table": "Repair_Parts",
+    "before": 260,
+    "after": 259
+   },
+   {
+    "table": "Failure_Audit",
+    "before": 1836,
+    "after": 1830
+   }
+  ],
+  "rolled_back": true
+ }
+}

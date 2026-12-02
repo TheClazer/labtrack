@@ -1,0 +1,100 @@
+{
+ "no_token": {
+  "status": 401,
+  "detail": "Not signed in",
+  "expected": 401,
+  "pass": true,
+  "note": ""
+ },
+ "bad_token": {
+  "status": 401,
+  "detail": "Session expired, sign in again",
+  "expected": 401,
+  "pass": true,
+  "note": ""
+ },
+ "lab_user_assign": {
+  "status": 403,
+  "detail": "Your role cannot do this",
+  "expected": 403,
+  "pass": true,
+  "note": ""
+ },
+ "other_incharge": {
+  "status": 403,
+  "detail": "Only the incharge of this laboratory can do this",
+  "expected": 403,
+  "pass": true,
+  "note": ""
+ },
+ "other_technician": {
+  "status": 403,
+  "detail": "This repair is assigned to another technician",
+  "expected": 403,
+  "pass": true,
+  "note": ""
+ },
+ "vendor_contact": {
+  "status": 200,
+  "detail": "fields: technicians, vendor_id, vendor_name",
+  "expected": "no contact fields",
+  "pass": true,
+  "note": ""
+ },
+ "short_description": {
+  "status": 422,
+  "detail": "String should have at least 10 characters",
+  "expected": 422,
+  "pass": true,
+  "note": ""
+ },
+ "big_photo": {
+  "status": 413,
+  "detail": "big.jpg is larger than 5 MB",
+  "expected": 413,
+  "pass": true,
+  "note": ""
+ },
+ "vendor_phone": {
+  "status": 422,
+  "detail": "String should match pattern '^[+0-9 -]{7,20}$'",
+  "expected": 422,
+  "pass": true,
+  "note": ""
+ },
+ "duplicate_part": {
+  "status": 409,
+  "detail": "A record with this value already exists (spare_parts.uq_parts_number)",
+  "expected": 409,
+  "pass": true,
+  "note": ""
+ },
+ "delete_reporter": {
+  "status": 409,
+  "detail": "This record is still referenced by other records, so it cannot be removed",
+  "expected": 409,
+  "pass": true,
+  "note": ""
+ },
+ "unknown_query": {
+  "status": 404,
+  "detail": "No such query",
+  "expected": 404,
+  "pass": true,
+  "note": "only the 20 stored queries can run; free SQL is never accepted"
+ },
+ "sql_in_email": {
+  "status": 401,
+  "detail": "Wrong email or password",
+  "expected": 401,
+  "pass": true,
+  "note": ""
+ },
+ "mongo_down": {
+  "status": 201,
+  "detail": "mongodb=False; photos_stored=0; add note -> 503",
+  "expected": "201, then 503 for documents",
+  "pass": true,
+  "note": "failure #312 saved in MySQL"
+ }
+}

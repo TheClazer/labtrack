@@ -15,6 +15,19 @@ from content import (C, FUNCTIONAL, HARDWARE, INTEGRITY, MONGO, MYSQL_VER, NONFU
                      attr_markup, readonly_checks, result_table, rows_of, showcase, sql_block, sql_file, strip_comments)
 from diagrams import SIZES, dfd_level0, er_diagram, relational_page
 import dfd
+import json as _json
+from pathlib import Path as _Path
+
+SCREENS = _Path(__file__).resolve().parent / 'screens'
+_rc_file = _Path(__file__).resolve().parent / 'data' / 'route_checks.json'
+RC = _json.loads(_rc_file.read_text(encoding='utf-8')) if _rc_file.exists() else {}
+
+
+def route_result(key):
+    r = RC.get(key)
+    if not r:
+        return 'Not run'
+    return ('PASS' if r['pass'] else 'FAIL') + f" ({r['status']})"
 
 PLACEHOLDERS = []
 
@@ -41,8 +54,8 @@ def cover_pdf(r):
             Paragraph(names, tnr(13, lead=23)),
             Spacer(1, 22),
             Paragraph("Under the Guidance of", tnr(14, True, lead=23.5)),
-            Paragraph("______________________", tnr(14, True, lead=23.5)),
-            Paragraph("______________________", tnr(14, True, lead=23.5)),
+            Paragraph(GUIDE, tnr(14, True, lead=23.5)),
+            Paragraph(GUIDE_TITLE, tnr(14, True, lead=23.5)),
             Spacer(1, 26),
             Paragraph("in partial fulfillment for the award of degree of", tnr(14, True, True, lead=23.5)),
             Paragraph("Bachelor of Engineering", tnr(16, True, True, lead=20)),
@@ -64,6 +77,7 @@ DECL = ("We **{names},** are students of Fifth Semester B.E Department of Inform
         "carried out as a part of **DATABASE MANAGEMENT SYSTEMS (CD252IA)** by us and submitted in partial fulfillment of the program "
         "requirements for the award of degree in Bachelor of Engineering in Information Science and Engineering of the **Visvesvaraya "
         "Technological University, Belagavi** during the year **2026-2027.**")
+GUIDE, GUIDE_TITLE = "Rekha B.S", "Assistant Professor"
 NAMES_USN = ", ".join(f"{n} ({u})" for u, n in TEAM)
 
 
@@ -75,8 +89,8 @@ def _md(text, style):
 def cert_pdf(r):
     body = tnr(10.5, align=TA_JUSTIFY, lead=20.2)
     small = tnr(8, align=0, lead=17)
-    sig = Table([[Paragraph("______________________", tnr(11, align=0)), Paragraph("<b>Dr Mamatha GS</b>", tnr(11, align=0))],
-                 [Paragraph("______________________ <b>(Designation)</b>", tnr(11, align=0)),
+    sig = Table([[Paragraph(f"<b>{GUIDE}</b>", tnr(11, align=0)), Paragraph("<b>Dr Mamatha GS</b>", tnr(11, align=0))],
+                 [Paragraph(f"<b>{GUIDE_TITLE}</b>", tnr(11, align=0)),
                   Paragraph("<b>Head of the Department</b>", tnr(11, align=0))],
                  [Paragraph("Department of ISE,", small), Paragraph("Department of ISE,", small)],
                  [Paragraph("RVCE, Bengaluru-59", small), Paragraph("RVCE, Bengaluru-59", small)]], colWidths=[262, 200])
@@ -199,8 +213,8 @@ def cover_docx(R):
         docx_center(R, t, 14, b, i, before=6)
     docx_center(R, "         ".join(f"{n} ({u})" for u, n in TEAM), 13, before=6, after=18)
     docx_center(R, "Under the Guidance of", 14, True, before=6)
-    docx_center(R, "______________________", 14, True, before=6)
-    docx_center(R, "______________________", 14, True, before=6, after=20)
+    docx_center(R, GUIDE, 14, True, before=6)
+    docx_center(R, GUIDE_TITLE, 14, True, before=6, after=20)
     docx_center(R, "in partial fulfillment for the award of degree of", 14, True, True, before=6)
     docx_center(R, "Bachelor of Engineering", 16, True, True, before=4)
     docx_center(R, "in", 11, True, True)
@@ -227,7 +241,7 @@ def cert_docx(R):
     docx_center(R, "DEPARTMENT OF INFORMATION SCIENCE AND ENGINEERING", 12, True, after=14)
     docx_center(R, "CERTIFICATE", 12, True)
     R.para(CERT.format(t=TITLE, names=NAMES_USN), 10.5, align="justify", line=20, after=20)
-    _docx_two_col(R, [["______________________", "**Dr Mamatha GS**"], ["______________________ **(Designation)**", "**Head of the Department**"],
+    _docx_two_col(R, [[f"**{GUIDE}**", "**Dr Mamatha GS**"], [f"**{GUIDE_TITLE}**", "**Head of the Department**"],
                       ["Department of ISE,", "Department of ISE,"], ["RVCE, Bengaluru-59", "RVCE, Bengaluru-59"]], [262, 200])
     R.para("", 12, after=30)
     _docx_two_col(R, [["Name of the Examiners", "Signature with Date"], ["", ""], ["1.   _____________", "___________________"],
@@ -306,8 +320,12 @@ def chapter(d, num, title):
     d.raw(pdf, docx)
 
 
-def placeholder(d, fig, name, h=190):
+def placeholder(d, fig, name, h=190, shot=None):
     cap = f"Figure {fig}: {name}"
+    png = SCREENS / f"{shot}.png" if shot else None
+    if png is not None and png.exists():
+        d.shot(png, cap)
+        return
     PLACEHOLDERS.append(cap)
     d.placeholder(cap, h, 400)
 
@@ -391,8 +409,8 @@ def build():
         f"{C['Technicians']} technicians of whom {dict(rows_of('tech_type_counts')).get('external')} work for {C['Vendors']} vendors, "
         f"{C['Spare_Parts']} spare parts, {C['Failure_Reports']} failure reports, {C['Repairs']} repairs and {C['Failure_Audit']} "
         f"audit rows, covering {rows_of('date_range')[0][0]} to {rows_of('date_range')[0][1]}. All of it is fictitious sample data "
-        "produced by scripts/seed.py. The system is relevant to every department that runs laboratories; the web front end is still "
-        "being built, so screen images in this report are placeholders.")
+        "produced by scripts/seed.py. The system is relevant to every department that runs laboratories; the screens shown in this "
+        "report are taken from the running application.")
 
     # ------------------------------------------------ chapter 2
     chapter(d, 2, "REQUIREMENT SPECIFICATION")
@@ -481,8 +499,8 @@ def build():
         f"downtime_days is derived and not stored. Joining Repairs with Failure_Reports, Equipment, Laboratories and Technicians returns "
         f"exactly {rows_of('chk_join_repairs')[0][0]} rows, one per repair, so the decomposition is lossless.")
     d.h("3.3 Front End Design")
-    d.p("The front end is a React 19 single-page application built with Vite and React Router, with Recharts for charts. It is still "
-        "being built; the screens below are designed around the API routes that already exist.")
+    d.p("The front end is a React 19 single-page application built with Vite and React Router, with Recharts for charts. Every screen "
+        "calls the REST routes of Chapter 4; the figures below are screenshots of the running application.")
     d.table([
         ["Screen", "Design"],
         ["Sign in", "E-mail and password; demo accounts per role listed by /api/auth/demo-accounts"],
@@ -498,8 +516,8 @@ def build():
         ["Administration", "Laboratories, equipment, vendors, technicians, spare parts and users"],
         ["Database", "Schema explorer, data browser, integrity tests, Query Lab with EXPLAIN, trigger activity, MongoDB collections"],
     ], [1.3, 4.3])
-    placeholder(d, "3.3", "Sign-in screen", 170)
-    placeholder(d, "3.4", "Dashboard screen (analytics and alerts)", 190)
+    placeholder(d, "3.3", "Sign-in screen", 170, "signin")
+    placeholder(d, "3.4", "Overview (dashboard) screen", 190, "dashboard")
     d.p("The Level 0 and Level 1 data flow diagrams are in Appendix B and the complete Level 0 to Level 2 set is in the separate DFD "
         "document.")
 
@@ -636,17 +654,18 @@ def build():
         ["F2", "UserIn with e-mail 'ravi@x' and password 'short'", "Invalid e-mail; at least 8 characters", "PASS (model check)"],
         ["F3", "EquipmentIn with serial 'ab' and status 'broken'", "At least 3 characters; status list", "PASS (model check)"],
         ["F4", "CompleteIn with action 'ok', cost -1, quantity 0", "Three field errors", "PASS (model check)"],
-        ["F5", "Request without a token", "401 'Not signed in'", "Pending (UI)"],
-        ["F6", "Lab user calls /assign", "403 'Your role cannot do this'", "Pending (UI)"],
-        ["F7", "Incharge of another laboratory closes a report", "403", "Pending (UI)"],
-        ["F8", "Technician completes another technician's repair", "403", "Pending (UI)"],
-        ["F9", "Lab user lists vendors", "No contact fields", "Pending (UI)"],
-        ["F10", "Report with a 6 MB photo", "413", "Pending (UI)"],
-        ["F11", "Report while MongoDB is stopped", "Saved in MySQL; no tags or photos", "Pending (UI)"],
-        ["F12", "Query Lab run of a statement that is not SELECT, WITH or CALL", "400", "Pending (UI)"],
+        ["F5", "Request without a token", "401 'Not signed in'", route_result("no_token")],
+        ["F6", "Lab user calls /assign", "403 'Your role cannot do this'", route_result("lab_user_assign")],
+        ["F7", "Incharge of another laboratory closes a report", "403", route_result("other_incharge")],
+        ["F8", "Technician completes another technician's repair", "403", route_result("other_technician")],
+        ["F9", "Lab user lists vendors", "No contact fields", route_result("vendor_contact")],
+        ["F10", "Report with a 6 MB photo", "413", route_result("big_photo")],
+        ["F11", "Report while MongoDB is stopped", "Saved in MySQL; no tags or photos", route_result("mongo_down")],
+        ["F12", "Query Lab run of a query id that is not one of the 20 stored queries", "404; free SQL is never accepted", route_result("unknown_query")],
     ], [0.5, 2.9, 1.6, 1.1], size=10)
-    d.p("Summary: F1-F4 were executed by instantiating the real Pydantic request models; F5-F12 will be recorded when the React "
-        "screens are finished.")
+    d.p("Summary: F1-F4 were executed by instantiating the real Pydantic request models; F5-F12 were run against the live API by "
+        "docs/reports/src/run_route_checks.py with the seeded accounts (F11 with a second API process whose MongoDB address is "
+        f"unreachable). {sum(1 for r in RC.values() if r['pass'])} of {len(RC)} route checks passed.")
     d.h("5.3 System Testing")
     d.h("5.3.1 Test cases", level=2)
     au = rows_of("example_audit")
@@ -660,9 +679,9 @@ def build():
          f"{len(showcase(11)['result']['rows'])} items flagged", "PASS (data)"],
         ["S4", "Warranty alert", "Warranty within 60 days", "Appears in v_warranty_alerts",
          f"{len(showcase(12)['result']['rows'])} items listed", "PASS (data)"],
-        ["S5", "Attack attempts", "SQL text as e-mail; altered token; other lab", "Refused or treated as text", "Bound parameters; JWT check",
-         "Pending (UI)"],
-        ["S6", "Service outage", "Stop MongoDB", "Relational features work; documents 503", "mongo.available()", "Pending (UI)"],
+        ["S5", "Attack attempts", "SQL text as e-mail; altered token; other lab", "Refused or treated as text", "SQL text as e-mail: 401; altered JWT: 401; other lab: 403",
+         "PASS" if all(RC.get(k, {}).get("pass") for k in ("sql_in_email", "bad_token", "other_incharge")) else "Not run"],
+        ["S6", "Service outage", "Stop MongoDB", "Relational features work; documents 503", RC.get("mongo_down", {}).get("detail", "-"), route_result("mongo_down")],
     ], [0.4, 1.0, 1.3, 1.4, 1.3, 0.8], size=9.5)
 
     # ------------------------------------------------ chapter 6
@@ -673,9 +692,7 @@ def build():
         "history of every item, repeated failures, warranty alerts, downtime and repair cost per laboratory, and MTBF and MTTR.")
     d.h("6.1 Limitations")
     d.bullets([
-        "The React front end is not finished, so the screen images in this report are placeholders and the UI-level tests are pending.",
-        "The integrity tests write (inside rolled-back transactions) and were not re-run for this report; sign-in has no rate limiting "
-        "and issued JWTs cannot be revoked before they expire.",
+        "Sign-in has no rate limiting and issued JWTs cannot be revoked before they expire.",
         "The NLP is rule-based and English-only: unknown component or symptom words are not recognised.",
         "Parts cost is computed from the current unit_cost, so a price change also re-values past repairs; Failure_Audit is protected by "
         "design (only triggers write it), not by database privileges.",
@@ -683,7 +700,7 @@ def build():
     ])
     d.h("6.2 Future Enhancements")
     d.bullets([
-        "Finish the React screens and record the pending UI tests; add QR-code equipment tags scanned with a phone camera.",
+        "Add QR-code equipment tags scanned with a phone camera, and automated browser tests of every screen.",
         "Train a statistical classifier on the labelled failure history and compare it with the rule-based classifier.",
         "E-mail or in-app notifications for alerts, sign-in rate limiting and token revocation, and scheduled MySQL and MongoDB backups.",
         "Store the price paid per part line, and give the audit table its own restricted database account.",
@@ -725,17 +742,24 @@ def build():
 
     # ------------------------------------------------ appendix B
     chapter(d, None, "APPENDIX B –SCREENSHOTS")
-    d.p("The application screens are being built; each is reserved below with a placeholder to be replaced by the final screen. "
-        "The data flow diagrams at the end were produced for this project.")
-    for i, name in enumerate(["Report failure screen with live NLP preview", "Failure detail screen (status timeline, similar failures)",
-                              "Assign technician screen", "Complete repair screen with spare parts",
-                              "Equipment detail and repair history screen", "Alerts screen (warranty and repeated failures)",
-                              "Administration screen (vendors, technicians, spare parts, users)",
-                              "Database screen (integrity tests and Query Lab)"], 1):
-        placeholder(d, f"B.{i}", name, 230)
-    d.fig(dfd_level0, *SIZES["dfd_level0"], caption="Figure B.9: Level 0 data flow diagram (context diagram).")
-    d.fig(dfd.dfd_level1, *dfd.SIZES["dfd_level1"], caption="Figure B.10: Level 1 data flow diagram.")
-    d.fig(dfd.dfd_l2_report, *dfd.SIZES["dfd_l2_report"], caption="Figure B.11: Level 2 data flow diagram of process 1.0 (report failure).")
+    d.p("Screenshots of the running application, signed in as the administrator with the seeded sample data. The data flow "
+        "diagrams at the end were produced for this project.")
+    SHOTS = [("Report-a-fault screen with the live NLP preview", "report"),
+             ("Fault detail screen (progress, repair and parts, NLP tags, similar faults, audit trail)", "fault_detail"),
+             ("Assign-technician dialog (calls sp_assign_failure)", "assign"),
+             ("Record-repair dialog with spare parts (calls sp_complete_repair)", "complete"),
+             ("Equipment detail screen with repair history (sp_equipment_history)", "equipment"),
+             ("Needs-attention alerts and open-fault queue on the overview", "alerts"),
+             ("Live audit log (Failure_Audit) replayed as a mysql session", "audit_console"),
+             ("Administration screen (records)", "admin"),
+             ("Database screen: schema diagram read from information_schema", "database"),
+             ("Query Lab: Q4 run with its result", "querylab"),
+             ("Rules screen: 13 integrity tests, each refused by MySQL and rolled back", "rules")]
+    for i, (name, shot) in enumerate(SHOTS, 1):
+        placeholder(d, f"B.{i}", name, 230, shot)
+    d.fig(dfd_level0, *SIZES["dfd_level0"], caption="Figure B.12: Level 0 data flow diagram (context diagram).")
+    d.fig(dfd.dfd_level1, *dfd.SIZES["dfd_level1"], caption="Figure B.13: Level 1 data flow diagram.")
+    d.fig(dfd.dfd_l2_report, *dfd.SIZES["dfd_l2_report"], caption="Figure B.14: Level 2 data flow diagram of process 1.0 (report failure).")
     pdf, docx = d.build()
     return pdf, docx
 

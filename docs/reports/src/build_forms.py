@@ -95,25 +95,51 @@ def build():
            "            raise HTTPException(status.HTTP_403_FORBIDDEN, \"Your role cannot do this\")\n"
            "        return c")
     d.h("4. Test cases and results")
+    import json as _json
+    from pathlib import Path as _P
+    _d = _P(__file__).resolve().parent / "data"
+    IR = _json.loads((_d / "integrity_runs.json").read_text(encoding="utf-8")) if (_d / "integrity_runs.json").exists() else {}
+    RC = _json.loads((_d / "route_checks.json").read_text(encoding="utf-8")) if (_d / "route_checks.json").exists() else {}
+
+    def ir(tid):
+        r = IR.get(tid)
+        if not r:
+            return "Not run"
+        if tid == "cascade":
+            return "PASS (allowed, rolled back)" if not r["blocked"] else "FAIL"
+        return f"PASS ({r['code']})" if r["blocked"] else "FAIL"
+
     d.p("The 13 integrity tests below are defined in backend/app/routers/database.py. Each runs one statement that a rule must refuse "
-        "inside a transaction that is always rolled back. They write to the database, so they were **not run** while this document was "
-        "prepared (only read-only queries were allowed); the expected refusal is taken from the constraint or trigger code.")
+        "inside a transaction that is always rolled back, so nothing is saved. They were run against the live database through the API "
+        "(docs/reports/src/run_integrity_tests.py) and the Result column shows the MySQL error code that refused each one.")
     d.table([["No.", "Input / action", "Rule exercised", "Expected", "Result"]] +
-            [[str(i + 1), t[1], t[2], t[3], "Not run here"] for i, t in enumerate(INTEGRITY)], [0.35, 2.4, 1.9, 2.0, 0.75])
+            [[str(i + 1), t[1], t[2], t[3], ir(t[0])] for i, t in enumerate(INTEGRITY)], [0.35, 2.3, 1.85, 1.9, 0.95])
     d.h("Read-only checks on the live database", level=2)
     rc = readonly_checks()
     d.table([["Check", "What is verified", "Expected", "Found", "Result"]] + rc, [0.45, 3.6, 1.1, 1.1, 0.6])
-    d.h("Route-level checks (to be run against the finished front end)", level=2)
-    d.table([
-        ["No.", "Request", "Expected", "No.", "Request", "Expected"],
-        ["A1", "Any /api route without a token", "401 'Not signed in'", "A7", "Report with a 2-character description", "422"],
-        ["A2", "Expired or altered JWT", "401 'Session expired'", "A8", "Report with a 6 MB photo", "413"],
-        ["A3", "Lab user calls /assign", "403 'Your role cannot do this'", "A9", "Vendor with phone '12ab'", "422 pattern"],
-        ["A4", "Incharge of another lab assigns", "403", "A10", "Second part with the same part_number", "409 duplicate"],
-        ["A5", "Technician completes another's repair", "403", "A11", "Delete a user who filed reports", "409 still referenced"],
-        ["A6", "Lab user lists vendors", "No contact fields", "A12", "Query Lab with a non-SELECT", "400"],
-    ], [0.4, 2.2, 1.4, 0.4, 2.2, 1.0], first_bold=True)
-    d.p("All A-checks are pending: the React front end is still being built, so they will be run and recorded when the screens exist.")
+    d.h("Route-level checks (run against the live API)", level=2)
+    A = [("A1", "Any /api route without a token", "401 'Not signed in'", "no_token"),
+         ("A2", "Expired or altered JWT", "401 'Session expired'", "bad_token"),
+         ("A3", "Lab user calls /assign", "403 'Your role cannot do this'", "lab_user_assign"),
+         ("A4", "Incharge of another lab closes a report", "403", "other_incharge"),
+         ("A5", "Technician completes another's repair", "403", "other_technician"),
+         ("A6", "Lab user lists vendors", "No contact fields", "vendor_contact"),
+         ("A7", "Report with a 2-character description", "422", "short_description"),
+         ("A8", "Report with a 6 MB photo", "413", "big_photo"),
+         ("A9", "Vendor with phone '12ab'", "422 pattern", "vendor_phone"),
+         ("A10", "Second part with the same part_number", "409 duplicate", "duplicate_part"),
+         ("A11", "Delete a user who filed reports", "409 still referenced", "delete_reporter"),
+         ("A12", "Query Lab with an id that is not a stored query", "404 (free SQL never accepted)", "unknown_query")]
+
+    def obs(k):
+        r = RC.get(k)
+        return (f"{r['status']} {r['detail']}"[:70], "PASS" if r["pass"] else "FAIL") if r else ("-", "Not run")
+
+    d.table([["No.", "Request", "Expected", "Observed", "Result"]] +
+            [[n, req, exp, *obs(k)] for n, req, exp, k in A], [0.4, 2.2, 1.3, 2.7, 0.6], first_bold=True)
+    d.p(f"{sum(1 for k in (a[3] for a in A) if RC.get(k, {}).get('pass'))} of {len(A)} route checks passed, run by "
+        "docs/reports/src/run_route_checks.py with the seeded accounts. With MongoDB unreachable a report is still saved in MySQL "
+        f"and document routes answer 503 ({RC.get('mongo_down', {}).get('detail', 'not run')}).")
     d.h("5. Validation examples (what the user sees)")
     d.table([
         ["User types", "Form", "Message returned"],

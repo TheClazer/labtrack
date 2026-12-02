@@ -306,6 +306,10 @@ class Doc:
     def placeholder(self, caption, height=150, width=None):
         self.add("placeholder", caption, height, width)
 
+    def shot(self, png, caption, frac=0.92):
+        """A real app screenshot (PNG), scaled to a share of the frame width, with a caption."""
+        self.add("shot", str(png), caption, frac)
+
     def pagebreak(self, orientation=None):
         self.add("pagebreak", orientation)
 
@@ -596,6 +600,18 @@ class PdfRenderer:
                 story.append(Paragraph(rl_markup(b[1]), st))
             elif k == "placeholder":
                 story.append(KeepTogether(self.placeholder_flow(b[1], b[2], b[3], orient)))
+            elif k == "shot":
+                from reportlab.platypus import Image as RLImage
+                from reportlab.lib.utils import ImageReader
+                iw, ih = ImageReader(b[1]).getSize()
+                w = self.frame_width(orient) * b[3]
+                h = w * ih / iw
+                hmax = 560 if orient != "landscape" else 380
+                if h > hmax:
+                    w, h = w * hmax / h, hmax
+                img = RLImage(b[1], width=w, height=h)
+                img.hAlign = "CENTER"
+                story.append(KeepTogether([img, Paragraph(rl_markup(b[2]), S["caption"])]))
             elif k == "pagebreak" and b[1] == "section":
                 story.append(PageBreak())
             elif k == "pagebreak":
@@ -984,6 +1000,19 @@ class DocxRenderer:
                           before=3, after=4)
             elif k == "placeholder":
                 self.placeholder(b[1], b[2], b[3], orient)
+            elif k == "shot":
+                from PIL import Image as PILImage
+                with PILImage.open(b[1]) as im:
+                    iw, ih = im.size
+                w = self.width(orient) * b[3]
+                hmax = 560 if orient != "landscape" else 380
+                if w * ih / iw > hmax:
+                    w = hmax * iw / ih
+                p = self.doc.add_paragraph()
+                p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                _pspace(p, 0, 0)
+                p.add_run().add_picture(b[1], width=Pt(w))
+                self.para(f"~~{b[2]}~~", 12 if W else 8.4, align="center", before=3, after=6)
             elif k == "pagebreak":
                 if not W and b[1] and b[1] != orient:
                     orient = b[1]
